@@ -7,10 +7,10 @@ const program = JSON.parse(readFileSync(new URL('./fixtures/program-v2.1.json', 
 const on = date => trainingWeek(date);
 function done(day, date = PROGRAM_START) { const s = createSession(program, day, on(date).variant, date); s.status = 'completed'; s.completedAt = s.updatedAt; return s; }
 
-test('2.2 volgorde is Upper A–Lower A–Upper B–Lower B', () => {
-  assert.deepEqual(DAYS, ['upper_a', 'lower_a', 'upper_b', 'lower_b']);
-  assert.deepEqual(DAYS.map(d => trainingTitle(d, 1)), ['Upper A', 'Lower A', 'Upper B', 'Lower B']);
-  assert.deepEqual(DAYS.map(d => trainingTitle(d, 2)), ['Upper A2', 'Lower A2', 'Upper B2', 'Lower B2']);
+test('2.3 volgorde is Lower A–Upper A–Lower B–Upper B', () => {
+  assert.deepEqual(DAYS, ['lower_a', 'upper_a', 'lower_b', 'upper_b']);
+  assert.deepEqual(DAYS.map(d => trainingTitle(d, 1)), ['Lower A1', 'Upper A1', 'Lower B1', 'Upper B1']);
+  assert.deepEqual(DAYS.map(d => trainingTitle(d, 2)), ['Lower A2', 'Upper A2', 'Lower B2', 'Upper B2']);
 });
 test('30 november 2026 is ISO-week 49 en trainingsweek 1', () => {
   assert.equal(PROGRAM_START, '2026-11-30');
@@ -47,17 +47,17 @@ test('afwijkende uitvoervolgorde blijft mogelijk en selecteert eerste open train
   assert.equal(trainingSelection(sessions,on(PROGRAM_START),PROGRAM_START).completed,2);
 });
 test('pauzeren is geen voltooiing en heropenen herstelt de selectie', () => {
-  const s = done('upper_a'); s.status='paused'; s.completedAt=null;
-  assert.equal(trainingSelection([s],on(PROGRAM_START),PROGRAM_START).next,'upper_a');
-  s.status='completed';s.completedAt=s.updatedAt;
+  const s = done('lower_a'); s.status='paused'; s.completedAt=null;
   assert.equal(trainingSelection([s],on(PROGRAM_START),PROGRAM_START).next,'lower_a');
-  s.status='active';s.completedAt=null;
+  s.status='completed';s.completedAt=s.updatedAt;
   assert.equal(trainingSelection([s],on(PROGRAM_START),PROGRAM_START).next,'upper_a');
+  s.status='active';s.completedAt=null;
+  assert.equal(trainingSelection([s],on(PROGRAM_START),PROGRAM_START).next,'lower_a');
 });
 test('gemiste trainingen worden niet meegenomen, voltooid of verwijderd bij een nieuwe week', () => {
   const sessions = [done('lower_a')], before=JSON.stringify(sessions);
   const next=trainingSelection(sessions,on('2026-12-07'),'2026-12-07');
-  assert.equal(next.completed,0);assert.equal(next.next,'upper_a');assert.equal(on('2026-12-07').variant,2);assert.equal(JSON.stringify(sessions),before);
+  assert.equal(next.completed,0);assert.equal(next.next,'lower_a');assert.equal(on('2026-12-07').variant,2);assert.equal(JSON.stringify(sessions),before);
 });
 test('een volledig afgeronde week begint nooit vroegtijdig aan het volgende weektype', () => {
   const sessions=DAYS.map(d=>done(d));

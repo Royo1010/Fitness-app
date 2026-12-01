@@ -1,23 +1,22 @@
 {
   "metadata": {
-    "title": "Vast vierdaags Upper/Lower fitnessprogramma",
-    "version": "2.2",
-    "date": "2026-11-14",
-    "goal": "Hypertrofie gehele lichaam; sterke/gezonde schouders, grip/onderarmen, functionele core",
+    "title": "Shoulder, Strength & Grip",
+    "version": "2.3",
+    "date": "2026-12-01",
+    "goal": "Hypertrofie, schouderbladcontrole, schouderstabiliteit, bovenrug, grip en functionele core.",
     "weekly_sessions": 4,
     "session_limit_minutes": 60,
     "cycle_weeks": 2,
-    "week_switch": "conceptueel wekelijks, maandag start volgende variant",
-    "target_80_20": "5 van 29 oefenplaatsen wisselen per trainingsweek; één keuzeplek telt eenmaal.",
+    "week_switch": "Maandag, Europe/Amsterdam. Standaardanker: 30 november 2026.",
     "rest_definition": "Rust na elke werkset; bij eenzijdige oefening eerst beide zijden afmaken en dan rust.",
-    "workset_definition": "Werksets zijn exclusief lichte opwarmsets; voor cardio, opwarm- en mobiliteitswerk gelden eigen tijdsdoelen.",
-    "reserves_target": "Grote oefeningen meestal 2 herhalingen over; isolatie meestal 1–3; techniek-/rotator-cuff en revalidatie voldoende ruime marge.",
-    "safety": "Bij linkerarmpijn pieken tot 7/10: biceps curls/hammer curls, hangen en zware gripoefeningen alleen na beoordeling/afstemming fysiotherapeut en volgens klachtenreactie.",
+    "workset_definition": "Geplande werksets zijn exclusief opwarming. Stabiliteit, grip en fysiotherapie zijn aparte categorieën in de registratie.",
+    "reserves_target": "Reguliere krachttraining: houd ongeveer 3–4 technisch goede herhalingen over. Bij stabiliteit en rotator cuff staat bewegingskwaliteit voorop. Volg voor fysiotherapie het eigen voorschrift.",
+    "safety": "Begin nieuwe oefeningen licht. Stop bij scherpe of toenemende pijn, forceer geen pijnlijke bewegingsuitslag en controleer de klachten de volgende dag. Ook Lower-dagen belasten armen en schouders. Houd rekening met de totale trek- en gripbelasting, inclusief jiu-jitsu. Fysiotherapie gaat voor aanvullende griptraining. Verdeel belasting over deadlifts, barbell rows, Low Rows, Upper Back Rows, pulldowns, face pulls, hangs, hanging knee raises, carries, regrips, wrist curls en de excentrische curl. Verminder of sla dead hangs zo nodig over om de fysiotherapie goed te kunnen uitvoeren.",
     "default_workout_order": [
-      "upper_a",
       "lower_a",
-      "upper_b",
-      "lower_b"
+      "upper_a",
+      "lower_b",
+      "upper_b"
     ]
   },
   "days": {
@@ -28,104 +27,6 @@
   },
   "week_programs": {
     "1": {
-      "upper_a": [
-        {
-          "exercise_id": "flat_db_press",
-          "name": "Flat dumbbell bench press",
-          "sets": 3,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "flat_db_bench_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "chest_supported_row",
-          "name": "Chest-supported machine row",
-          "sets": 3,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "chest_supported_machine_row",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "low_incline_db_press",
-          "name": "Low incline dumbbell press",
-          "sets": 2,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "low_incline_db_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "pulldown_neutral",
-          "name": "Neutral-grip lat pulldown",
-          "sets": 2,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "neutral_grip_lat_pulldown",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "scapular_pushup",
-          "name": "Scapular push-up",
-          "sets": 2,
-          "reps": "12–15 herhalingen",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Stop zodra de schouderbladcontrole verslechtert; ruim vóór falen",
-          "source_id": "scapular_push_up",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "lateral_raise",
-          "name": "Cable lateral raise",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "cable_lateral_raise",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "db_curl",
-          "name": "Dumbbell biceps curl",
-          "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "db_biceps_curl",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "pushdown",
-          "name": "Rope triceps pushdown",
-          "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "rope_triceps_pushdown",
-          "is_variation": false,
-          "base_id": null
-        }
-      ],
       "lower_a": [
         {
           "exercise_id": "conventional_deadlift",
@@ -134,10 +35,8 @@
           "reps": "5–8 herhalingen",
           "rest": "180 s",
           "rest_seconds": 180,
-          "effort": "Ongeveer 2–3 technisch goede herhalingen overhouden",
-          "source_id": "conventional_deadlift",
-          "is_variation": false,
-          "base_id": null,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength",
           "choice_key": "lower_a_main_choice",
           "choice_options": [
             {
@@ -147,10 +46,8 @@
               "reps": "5–8 herhalingen",
               "rest": "180 s",
               "rest_seconds": 180,
-              "effort": "Ongeveer 2–3 technisch goede herhalingen overhouden",
-              "source_id": "conventional_deadlift",
-              "is_variation": false,
-              "base_id": null
+              "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+              "category": "strength"
             },
             {
               "exercise_id": "barbell_bent_over_row",
@@ -159,10 +56,8 @@
               "reps": "8–12 herhalingen",
               "rest": "120 s",
               "rest_seconds": 120,
-              "effort": "Ongeveer 2–3 technisch goede herhalingen overhouden",
-              "source_id": "barbell_bent_over_row",
-              "is_variation": false,
-              "base_id": null
+              "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+              "category": "strength"
             }
           ]
         },
@@ -173,58 +68,8 @@
           "reps": "8–12 herhalingen",
           "rest": "150 s",
           "rest_seconds": 150,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "hack_squat",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "seated_leg_curl",
-          "name": "Seated leg curl",
-          "sets": 3,
-          "reps": "10–15 herhalingen",
-          "rest": "90 s",
-          "rest_seconds": 90,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "seated_leg_curl",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "standing_calf",
-          "name": "Standing calf raise",
-          "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "standing_calf_raise",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "pallof",
-          "name": "Pallof press",
-          "sets": 2,
-          "reps": "10–12 per kant",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Beweging gecontroleerd; circa 2–3 goede herhalingen overhouden",
-          "source_id": "pallof_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "reverse_wrist_curl",
-          "name": "Reverse wrist curl",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "reverse_wrist_curl",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "ext_rotation_cable",
@@ -233,96 +78,151 @@
           "reps": "12–15 per arm",
           "rest": "60 s",
           "rest_seconds": 60,
-          "effort": "Techniek leidend; ruim vóór falen stoppen",
-          "source_id": "cable_external_rotation",
-          "is_variation": false,
-          "base_id": null
-        }
-      ],
-      "upper_b": [
+          "effort": "Bewegingskwaliteit staat voorop. Stop bij verlies van controle of toenemende klachten.",
+          "category": "stability"
+        },
         {
-          "exercise_id": "low_incline_db_press",
-          "name": "Low incline dumbbell press",
+          "exercise_id": "seated_leg_curl",
+          "name": "Seated leg curl",
           "sets": 3,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "low_incline_db_press",
-          "is_variation": false,
-          "base_id": null
+          "reps": "10–15 herhalingen",
+          "rest": "90 s",
+          "rest_seconds": 90,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "pulldown_neutral",
-          "name": "Neutral-grip lat pulldown",
-          "sets": 3,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "neutral_grip_lat_pulldown",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "seated_row",
-          "name": "Seated cable row",
+          "exercise_id": "landmine_rotation",
+          "name": "Landmine rotation",
           "sets": 2,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "seated_cable_row",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "technogym_reverse_fly",
-          "name": "Technogym Reverse Fly met armkussens",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
+          "reps": "8–12 per kant",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "technogym_reverse_fly",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "lateral_raise",
-          "name": "Cable lateral raise",
+          "exercise_id": "dumbbell_grip_regrip",
+          "name": "Dumbbell Grip Regrip",
           "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "cable_lateral_raise",
-          "is_variation": false,
-          "base_id": null
+          "reps": "15–30 per arm",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Houd circa 3–4 technisch goede herhalingen over waar van toepassing. Stop ruim vóór verlies van grip of toenemende klachten.",
+          "category": "grip"
         },
         {
-          "exercise_id": "hammer_curl",
-          "name": "Dumbbell hammer curl",
+          "exercise_id": "standing_calf",
+          "name": "Standing calf raise",
           "sets": 2,
           "reps": "10–15 herhalingen",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "db_hammer_curl",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "dead_hang",
-          "name": "Dead hang",
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
+        }
+      ],
+      "upper_a": [
+        {
+          "exercise_id": "smith_overhead_press",
+          "name": "Smith machine overhead press",
           "sets": 2,
-          "reps": "15–30 seconden",
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "technogym_upper_back",
+          "name": "Technogym Upper Back",
+          "sets": 3,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "push_up",
+          "name": "Push-up",
+          "sets": 2,
+          "reps": "8–15 herhalingen",
           "rest": "90 s",
           "rest_seconds": 90,
-          "effort": "Niet van toepassing: stoppen vóór gripverlies of pijn",
-          "source_id": "dead_hang",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength",
+          "optional": true
+        },
+        {
+          "exercise_id": "pulldown_neutral",
+          "name": "Neutral-grip lat pulldown",
+          "sets": 2,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "single_arm_plank_rotation",
+          "name": "Single Arm Plank Rotation",
+          "sets": 2,
+          "reps": "6–10 per kant",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Bewegingskwaliteit staat voorop. Stop bij verlies van controle of toenemende klachten.",
+          "category": "stability"
+        },
+        {
+          "exercise_id": "pushdown",
+          "name": "Rope triceps pushdown",
+          "sets": 2,
+          "reps": "10–15 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "scapular_pushup",
+          "name": "Scapular push-up",
+          "sets": 2,
+          "reps": "12–15 herhalingen",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Bewegingskwaliteit staat voorop. Stop bij verlies van controle of toenemende klachten.",
+          "category": "stability"
+        },
+        {
+          "exercise_id": "cable_face_pull",
+          "name": "Cable face pull",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
         }
       ],
       "lower_b": [
@@ -333,10 +233,8 @@
           "reps": "8–12 herhalingen",
           "rest": "120 s",
           "rest_seconds": 120,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "barbell_hip_thrust",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "leg_press",
@@ -345,34 +243,8 @@
           "reps": "10–15 herhalingen",
           "rest": "135 s",
           "rest_seconds": 135,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "leg_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "lying_leg_curl",
-          "name": "Lying leg curl",
-          "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "90 s",
-          "rest_seconds": 90,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "lying_leg_curl",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "seated_calf",
-          "name": "Seated calf raise",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "seated_calf_raise",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "hanging_knee",
@@ -381,10 +253,18 @@
           "reps": "8–15 herhalingen",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "hanging_knee_raise",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "lying_leg_curl",
+          "name": "Lying leg curl",
+          "sets": 2,
+          "reps": "10–15 herhalingen",
+          "rest": "90 s",
+          "rest_seconds": 90,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "landmine_rotation",
@@ -393,62 +273,80 @@
           "reps": "8–12 per kant",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Controle vóór inspanning; circa 2–3 goede herhalingen overhouden",
-          "source_id": "landmine_rotation",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "farmers_carry",
-          "name": "Farmers carry",
+          "name": "Farmer’s carry",
           "sets": 2,
           "reps": "20–30 meter",
           "rest": "90 s",
           "rest_seconds": 90,
-          "effort": "Niet van toepassing: stoppen vóór gripfalen of pijn",
-          "source_id": "farmers_carry",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd circa 3–4 technisch goede herhalingen over waar van toepassing. Stop ruim vóór verlies van grip of toenemende klachten.",
+          "category": "grip"
+        },
+        {
+          "exercise_id": "seated_calf",
+          "name": "Seated calf raise",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
         }
-      ]
-    },
-    "2": {
-      "upper_a": [
+      ],
+      "upper_b": [
         {
-          "exercise_id": "flat_db_press",
-          "name": "Flat dumbbell bench press",
-          "sets": 3,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "flat_db_bench_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "chest_supported_db_row",
-          "name": "Chest-supported dumbbell row",
-          "sets": 3,
-          "reps": "8–12 herhalingen",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "chest_supported_db_row",
-          "is_variation": true,
-          "base_id": "chest_supported_row"
-        },
-        {
-          "exercise_id": "low_incline_db_press",
-          "name": "Low incline dumbbell press",
+          "exercise_id": "smith_overhead_press",
+          "name": "Smith machine overhead press",
           "sets": 2,
           "reps": "8–12 herhalingen",
           "rest": "120 s",
           "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "low_incline_db_press",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "technogym_low_row",
+          "name": "Technogym Low Row",
+          "sets": 3,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "lateral_raise",
+          "name": "Cable lateral raise",
+          "sets": 2,
+          "reps": "12–15 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "technogym_reverse_fly",
+          "name": "Technogym Reverse Fly (met armkussens)",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "pulldown_neutral",
@@ -457,60 +355,42 @@
           "reps": "8–12 herhalingen",
           "rest": "120 s",
           "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "neutral_grip_lat_pulldown",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "scapular_pushup",
-          "name": "Scapular push-up",
-          "sets": 2,
-          "reps": "12–15 herhalingen",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Stop zodra de schouderbladcontrole verslechtert; ruim vóór falen",
-          "source_id": "scapular_push_up",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "lateral_raise",
-          "name": "Cable lateral raise",
+          "exercise_id": "cable_face_pull",
+          "name": "Cable face pull",
           "sets": 2,
           "reps": "12–20 herhalingen",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "cable_lateral_raise",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "db_curl",
-          "name": "Dumbbell biceps curl",
+          "exercise_id": "dead_hang",
+          "name": "Dead hang (einde Upper B)",
           "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "db_biceps_curl",
-          "is_variation": false,
-          "base_id": null
+          "reps": "15–30 seconden",
+          "rest": "90 s",
+          "rest_seconds": 90,
+          "effort": "Houd circa 3–4 technisch goede herhalingen over waar van toepassing. Stop ruim vóór verlies van grip of toenemende klachten.",
+          "category": "grip"
         },
         {
-          "exercise_id": "pushdown",
-          "name": "Rope triceps pushdown",
-          "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "rope_triceps_pushdown",
-          "is_variation": false,
-          "base_id": null
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
         }
-      ],
+      ]
+    },
+    "2": {
       "lower_a": [
         {
           "exercise_id": "conventional_deadlift",
@@ -519,10 +399,8 @@
           "reps": "5–8 herhalingen",
           "rest": "180 s",
           "rest_seconds": 180,
-          "effort": "Ongeveer 2–3 technisch goede herhalingen overhouden",
-          "source_id": "conventional_deadlift",
-          "is_variation": false,
-          "base_id": null,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength",
           "choice_key": "lower_a_main_choice",
           "choice_options": [
             {
@@ -532,10 +410,8 @@
               "reps": "5–8 herhalingen",
               "rest": "180 s",
               "rest_seconds": 180,
-              "effort": "Ongeveer 2–3 technisch goede herhalingen overhouden",
-              "source_id": "conventional_deadlift",
-              "is_variation": false,
-              "base_id": null
+              "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+              "category": "strength"
             },
             {
               "exercise_id": "barbell_bent_over_row",
@@ -544,10 +420,8 @@
               "reps": "8–12 herhalingen",
               "rest": "120 s",
               "rest_seconds": 120,
-              "effort": "Ongeveer 2–3 technisch goede herhalingen overhouden",
-              "source_id": "barbell_bent_over_row",
-              "is_variation": false,
-              "base_id": null
+              "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+              "category": "strength"
             }
           ]
         },
@@ -558,10 +432,18 @@
           "reps": "8–12 herhalingen",
           "rest": "150 s",
           "rest_seconds": 150,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "hack_squat",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "side_lying_ext_rotation",
+          "name": "Side-lying dumbbell external rotation (week 2)",
+          "sets": 2,
+          "reps": "12–15 per arm",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Bewegingskwaliteit staat voorop. Stop bij verlies van controle of toenemende klachten.",
+          "category": "stability"
         },
         {
           "exercise_id": "seated_leg_curl",
@@ -570,10 +452,28 @@
           "reps": "10–15 herhalingen",
           "rest": "90 s",
           "rest_seconds": 90,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "seated_leg_curl",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "landmine_rotation",
+          "name": "Landmine rotation",
+          "sets": 2,
+          "reps": "8–12 per kant",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "reverse_wrist_curl",
+          "name": "Reverse wrist curl",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Houd circa 3–4 technisch goede herhalingen over waar van toepassing. Stop ruim vóór verlies van grip of toenemende klachten.",
+          "category": "grip"
         },
         {
           "exercise_id": "standing_calf",
@@ -582,132 +482,111 @@
           "reps": "10–15 herhalingen",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "standing_calf_raise",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "pallof",
-          "name": "Pallof press",
-          "sets": 2,
-          "reps": "10–12 per kant",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Beweging gecontroleerd; circa 2–3 goede herhalingen overhouden",
-          "source_id": "pallof_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "wrist_curl",
-          "name": "Wrist curl",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "wrist_curl",
-          "is_variation": true,
-          "base_id": "reverse_wrist_curl"
-        },
-        {
-          "exercise_id": "side_lying_ext_rotation",
-          "name": "Side-lying dumbbell external rotation",
-          "sets": 2,
-          "reps": "12–15 per arm",
-          "rest": "60 s",
-          "rest_seconds": 60,
-          "effort": "Techniek leidend; ruim vóór falen stoppen",
-          "source_id": "side_lying_db_external_rotation",
-          "is_variation": true,
-          "base_id": "ext_rotation_cable"
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
         }
       ],
-      "upper_b": [
+      "upper_a": [
         {
-          "exercise_id": "low_incline_db_press",
-          "name": "Low incline dumbbell press",
+          "exercise_id": "smith_overhead_press",
+          "name": "Smith machine overhead press",
+          "sets": 2,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "technogym_upper_back",
+          "name": "Technogym Upper Back",
           "sets": 3,
           "reps": "8–12 herhalingen",
           "rest": "120 s",
           "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "low_incline_db_press",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "push_up",
+          "name": "Push-up",
+          "sets": 2,
+          "reps": "8–15 herhalingen",
+          "rest": "90 s",
+          "rest_seconds": 90,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength",
+          "optional": true
         },
         {
           "exercise_id": "pulldown_neutral",
           "name": "Neutral-grip lat pulldown",
-          "sets": 3,
+          "sets": 2,
           "reps": "8–12 herhalingen",
           "rest": "120 s",
           "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "neutral_grip_lat_pulldown",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "one_arm_row",
-          "name": "Single-arm cable row",
+          "exercise_id": "single_arm_plank_rotation",
+          "name": "Single Arm Plank Rotation",
           "sets": 2,
-          "reps": "8–12 per arm",
-          "rest": "120 s",
-          "rest_seconds": 120,
-          "effort": "Ongeveer 2 goede herhalingen overhouden",
-          "source_id": "single_arm_cable_row",
-          "is_variation": true,
-          "base_id": "seated_row"
+          "reps": "6–10 per kant",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Bewegingskwaliteit staat voorop. Stop bij verlies van controle of toenemende klachten.",
+          "category": "stability"
         },
         {
-          "exercise_id": "technogym_reverse_fly",
-          "name": "Technogym Reverse Fly met armkussens",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "technogym_reverse_fly",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "lateral_raise",
-          "name": "Cable lateral raise",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "cable_lateral_raise",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "hammer_curl",
-          "name": "Dumbbell hammer curl",
+          "exercise_id": "pushdown",
+          "name": "Rope triceps pushdown",
           "sets": 2,
           "reps": "10–15 herhalingen",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "db_hammer_curl",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
-          "exercise_id": "dead_hang",
-          "name": "Dead hang",
+          "exercise_id": "scapular_pushup",
+          "name": "Scapular push-up",
           "sets": 2,
-          "reps": "15–30 seconden",
-          "rest": "90 s",
-          "rest_seconds": 90,
-          "effort": "Niet van toepassing: stoppen vóór gripverlies of pijn",
-          "source_id": "dead_hang",
-          "is_variation": false,
-          "base_id": null
+          "reps": "12–15 herhalingen",
+          "rest": "60 s",
+          "rest_seconds": 60,
+          "effort": "Bewegingskwaliteit staat voorop. Stop bij verlies van controle of toenemende klachten.",
+          "category": "stability"
+        },
+        {
+          "exercise_id": "cable_face_pull",
+          "name": "Cable face pull",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
         }
       ],
       "lower_b": [
@@ -718,10 +597,8 @@
           "reps": "8–12 herhalingen",
           "rest": "120 s",
           "rest_seconds": 120,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "barbell_hip_thrust",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "leg_press",
@@ -730,34 +607,8 @@
           "reps": "10–15 herhalingen",
           "rest": "135 s",
           "rest_seconds": 135,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "leg_press",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "lying_leg_curl",
-          "name": "Lying leg curl",
-          "sets": 2,
-          "reps": "10–15 herhalingen",
-          "rest": "90 s",
-          "rest_seconds": 90,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "lying_leg_curl",
-          "is_variation": false,
-          "base_id": null
-        },
-        {
-          "exercise_id": "seated_calf",
-          "name": "Seated calf raise",
-          "sets": 2,
-          "reps": "12–20 herhalingen",
-          "rest": "75 s",
-          "rest_seconds": 75,
-          "effort": "Ongeveer 1–3 goede herhalingen overhouden",
-          "source_id": "seated_calf_raise",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "hanging_knee",
@@ -766,34 +617,163 @@
           "reps": "8–15 herhalingen",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Ongeveer 2–3 goede herhalingen overhouden",
-          "source_id": "hanging_knee_raise",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "lying_leg_curl",
+          "name": "Lying leg curl",
+          "sets": 2,
+          "reps": "10–15 herhalingen",
+          "rest": "90 s",
+          "rest_seconds": 90,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "cable_woodchop",
-          "name": "Cable woodchop",
+          "name": "Cable woodchop (week 2 Lower B)",
           "sets": 2,
           "reps": "8–12 per kant",
           "rest": "75 s",
           "rest_seconds": 75,
-          "effort": "Controle vóór inspanning; circa 2–3 goede herhalingen overhouden",
-          "source_id": "cable_woodchop",
-          "is_variation": true,
-          "base_id": "landmine_rotation"
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
         },
         {
           "exercise_id": "farmers_carry",
-          "name": "Farmers carry",
+          "name": "Farmer’s carry",
           "sets": 2,
           "reps": "20–30 meter",
           "rest": "90 s",
           "rest_seconds": 90,
-          "effort": "Niet van toepassing: stoppen vóór gripfalen of pijn",
-          "source_id": "farmers_carry",
-          "is_variation": false,
-          "base_id": null
+          "effort": "Houd circa 3–4 technisch goede herhalingen over waar van toepassing. Stop ruim vóór verlies van grip of toenemende klachten.",
+          "category": "grip"
+        },
+        {
+          "exercise_id": "seated_calf",
+          "name": "Seated calf raise",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
+        }
+      ],
+      "upper_b": [
+        {
+          "exercise_id": "smith_overhead_press",
+          "name": "Smith machine overhead press",
+          "sets": 2,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "technogym_low_row",
+          "name": "Technogym Low Row",
+          "sets": 3,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "smith_upright_row",
+          "name": "Smith machine upright row",
+          "sets": 2,
+          "reps": "12–15 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength",
+          "choice_key": "upper_b_shoulder_choice",
+          "choice_options": [
+            {
+              "exercise_id": "smith_upright_row",
+              "name": "Smith machine upright row",
+              "sets": 2,
+              "reps": "12–15 herhalingen",
+              "rest": "75 s",
+              "rest_seconds": 75,
+              "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+              "category": "strength"
+            },
+            {
+              "exercise_id": "lateral_raise",
+              "name": "Cable lateral raise",
+              "sets": 2,
+              "reps": "12–15 herhalingen",
+              "rest": "75 s",
+              "rest_seconds": 75,
+              "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+              "category": "strength"
+            }
+          ]
+        },
+        {
+          "exercise_id": "technogym_reverse_fly",
+          "name": "Technogym Reverse Fly (met armkussens)",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "pulldown_neutral",
+          "name": "Neutral-grip lat pulldown",
+          "sets": 2,
+          "reps": "8–12 herhalingen",
+          "rest": "120 s",
+          "rest_seconds": 120,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "cable_face_pull",
+          "name": "Cable face pull",
+          "sets": 2,
+          "reps": "12–20 herhalingen",
+          "rest": "75 s",
+          "rest_seconds": 75,
+          "effort": "Houd ongeveer 3–4 technisch goede herhalingen over.",
+          "category": "strength"
+        },
+        {
+          "exercise_id": "dead_hang",
+          "name": "Dead hang (einde Upper B)",
+          "sets": 2,
+          "reps": "15–30 seconden",
+          "rest": "90 s",
+          "rest_seconds": 90,
+          "effort": "Houd circa 3–4 technisch goede herhalingen over waar van toepassing. Stop ruim vóór verlies van grip of toenemende klachten.",
+          "category": "grip"
+        },
+        {
+          "exercise_id": "assisted_eccentric_dumbbell_curl",
+          "name": "Assisted Eccentric Dumbbell Curl",
+          "sets": null,
+          "reps": "Max. 6 herhalingen",
+          "rest": "Volgens voorschrift",
+          "rest_seconds": null,
+          "effort": "Volgens voorschrift fysiotherapeut.",
+          "category": "physio"
         }
       ]
     }
@@ -1131,23 +1111,253 @@
       "cues": "Schouders niet optrekken; laat de ellebogen gecontroleerd naar achteren bewegen. Adem uit tijdens optrekken en in tijdens zakken en blijf de romp stabiliseren; brace opnieuw vóór een zware herhaling. Laat de excentrische fase rustig verlopen. Houd ongeveer 2–3 technisch goede herhalingen over.",
       "avoid": "Niet met de heupen zwaaien, de nek overstrekken, polsen omklappen, de rug bol trekken of de stang omhoog rukken met een gevoelige linker biceps. Een row is geen fysiologisch gelijkwaardige vervanging voor de heupstrekking van een deadlift.",
       "adjust": "Stop of pas de belasting aan bij pijn, vooral aan linker biceps of elleboog. Bespreek aanhoudende klachten met de fysiotherapeut. Kies een heuphoek en belasting die je zonder houdingsverlies kunt volhouden."
+    },
+    "smith_overhead_press": {
+      "name": "Smith machine overhead press",
+      "muscles": "Voorste en zijdelingse schouders, triceps",
+      "setup": "Verstelbaar bankje en een Smith machine. Stel het bankje, de stang en de aanslagen passend in.",
+      "movement": "Zit stabiel met je voeten op de vloer. Laat de stang gecontroleerd zakken tot een comfortabele positie. Duw de stang rustig omhoog met je romp stabiel.",
+      "cues": "Houd de romp stabiel en kies een comfortabele bewegingsuitslag.",
+      "avoid": "Trek de onderrug niet overmatig hol. Forceer geen pijnlijke bewegingsuitslag. Laat de stang niet ongecontroleerd zakken.",
+      "adjust": "Begin licht en stop bij scherpe of toenemende pijn.",
+      "guide": {
+        "group": "shoulders",
+        "muscle": "Voorste en zijdelingse schouders, triceps",
+        "about": "Zit stabiel met je voeten op de vloer. Laat de stang gecontroleerd zakken tot een comfortabele positie. Duw de stang rustig omhoog met je romp stabiel.",
+        "equipment": "Verstelbaar bankje en een Smith machine. Stel het bankje, de stang en de aanslagen passend in.",
+        "steps": [
+          "Zit stabiel met je voeten op de vloer.",
+          "Laat de stang gecontroleerd zakken tot een comfortabele positie.",
+          "Duw de stang rustig omhoog met je romp stabiel."
+        ],
+        "mistakes": [
+          "Trek de onderrug niet overmatig hol.",
+          "Forceer geen pijnlijke bewegingsuitslag.",
+          "Laat de stang niet ongecontroleerd zakken."
+        ]
+      }
+    },
+    "smith_upright_row": {
+      "name": "Smith machine upright row",
+      "muscles": "Zijdelingse schouders, bovenste trapezius",
+      "setup": "Smith machine met lichte belasting. Kies een comfortabele, bij voorkeur niet te smalle greep.",
+      "movement": "Sta stabiel dicht bij de stang. Buig je ellebogen en trek de stang gecontroleerd omhoog langs je lichaam. Stop op een comfortabele hoogte en laat rustig zakken.",
+      "cues": "Laat de ellebogen buigen en blijf binnen je comfortabele bereik.",
+      "avoid": "Maak er geen shrug met gestrekte ellebogen van. Forceer geen hoogte. Zwaai niet met je romp.",
+      "adjust": "Begin licht. Kies cable lateral raise als de upright row klachten geeft.",
+      "guide": {
+        "group": "shoulders",
+        "muscle": "Zijdelingse schouders, bovenste trapezius",
+        "about": "Sta stabiel dicht bij de stang. Buig je ellebogen en trek de stang gecontroleerd omhoog langs je lichaam. Stop op een comfortabele hoogte en laat rustig zakken.",
+        "equipment": "Smith machine met lichte belasting. Kies een comfortabele, bij voorkeur niet te smalle greep.",
+        "steps": [
+          "Sta stabiel dicht bij de stang.",
+          "Buig je ellebogen en trek de stang gecontroleerd omhoog langs je lichaam.",
+          "Stop op een comfortabele hoogte en laat rustig zakken."
+        ],
+        "mistakes": [
+          "Maak er geen shrug met gestrekte ellebogen van.",
+          "Forceer geen hoogte.",
+          "Zwaai niet met je romp."
+        ]
+      }
+    },
+    "technogym_low_row": {
+      "name": "Technogym Low Row",
+      "muscles": "Brede rug, rhomboidei, middelste trapezius; biceps, brachialis en achterste schouder",
+      "setup": "Zittende roeimachine met borstondersteuning. Stel de zithoogte en borststeun passend in.",
+      "movement": "Zit met je borst tegen het kussen en pak de grepen. Trek de handgrepen gecontroleerd naar je romp. Laat je armen rustig teruggaan en je schouderbladen natuurlijk bewegen.",
+      "cues": "Houd de romp ondersteund en laat de schouderbladen meebewegen.",
+      "avoid": "Til je borst niet van het kussen. Trek niet vanuit de onderrug. Ruk niet aan de handgrepen.",
+      "adjust": "Gebruik eventueel lifting straps om gripbelasting te beperken. Pas weerstand of volume aan bij klachten.",
+      "guide": {
+        "group": "back",
+        "muscle": "Brede rug, rhomboidei, middelste trapezius; biceps, brachialis en achterste schouder",
+        "about": "Zit met je borst tegen het kussen en pak de grepen. Trek de handgrepen gecontroleerd naar je romp. Laat je armen rustig teruggaan en je schouderbladen natuurlijk bewegen.",
+        "equipment": "Zittende roeimachine met borstondersteuning. Stel de zithoogte en borststeun passend in.",
+        "steps": [
+          "Zit met je borst tegen het kussen en pak de grepen.",
+          "Trek de handgrepen gecontroleerd naar je romp.",
+          "Laat je armen rustig teruggaan en je schouderbladen natuurlijk bewegen."
+        ],
+        "mistakes": [
+          "Til je borst niet van het kussen.",
+          "Trek niet vanuit de onderrug.",
+          "Ruk niet aan de handgrepen."
+        ]
+      }
+    },
+    "technogym_upper_back": {
+      "name": "Technogym Upper Back",
+      "muscles": "Rhomboidei, middelste trapezius, achterste schouders",
+      "setup": "Ondersteunde bovenrugmachine. Stel de zithoogte en borststeun in volgens het beschikbare toestel.",
+      "movement": "Zit stabiel met je borst gesteund. Trek de grepen rustig naar achteren en laat je ellebogen comfortabel naar buiten bewegen. Laat de grepen beheerst teruggaan.",
+      "cues": "Houd de romp stabiel en kies een comfortabele baan.",
+      "avoid": "Trek je schouders niet overdreven op. Zwaai niet met de romp. Forceer de ellebogen niet naar buiten.",
+      "adjust": "Begin licht en beperk de uitslag als de beweging gevoelig is.",
+      "guide": {
+        "group": "back",
+        "muscle": "Rhomboidei, middelste trapezius, achterste schouders",
+        "about": "Zit stabiel met je borst gesteund. Trek de grepen rustig naar achteren en laat je ellebogen comfortabel naar buiten bewegen. Laat de grepen beheerst teruggaan.",
+        "equipment": "Ondersteunde bovenrugmachine. Stel de zithoogte en borststeun in volgens het beschikbare toestel.",
+        "steps": [
+          "Zit stabiel met je borst gesteund.",
+          "Trek de grepen rustig naar achteren en laat je ellebogen comfortabel naar buiten bewegen.",
+          "Laat de grepen beheerst teruggaan."
+        ],
+        "mistakes": [
+          "Trek je schouders niet overdreven op.",
+          "Zwaai niet met de romp.",
+          "Forceer de ellebogen niet naar buiten."
+        ]
+      }
+    },
+    "cable_face_pull": {
+      "name": "Cable face pull",
+      "muscles": "Achterste schouders, middelste trapezius, rhomboidei; eventueel externe rotatoren",
+      "setup": "Kabelstation met een touw op ongeveer gezichtshoogte.",
+      "movement": "Ga stevig staan en pak beide uiteinden vast. Trek het touw gecontroleerd richting het gezicht en beweeg de handen uit elkaar. Keer rustig terug zonder met de romp mee te bewegen.",
+      "cues": "Gebruik een lichte tot matige belasting en houd je romp stabiel.",
+      "avoid": "Trek niet met een zwaai. Ga niet overdreven achterover hangen. Forceer geen pijnlijke eindstand.",
+      "adjust": "Stop bij oplopende klachten en houd rekening met andere trek- en gripbelasting.",
+      "guide": {
+        "group": "shoulders",
+        "muscle": "Achterste schouders, middelste trapezius, rhomboidei; eventueel externe rotatoren",
+        "about": "Ga stevig staan en pak beide uiteinden vast. Trek het touw gecontroleerd richting het gezicht en beweeg de handen uit elkaar. Keer rustig terug zonder met de romp mee te bewegen.",
+        "equipment": "Kabelstation met een touw op ongeveer gezichtshoogte.",
+        "steps": [
+          "Ga stevig staan en pak beide uiteinden vast.",
+          "Trek het touw gecontroleerd richting het gezicht en beweeg de handen uit elkaar.",
+          "Keer rustig terug zonder met de romp mee te bewegen."
+        ],
+        "mistakes": [
+          "Trek niet met een zwaai.",
+          "Ga niet overdreven achterover hangen.",
+          "Forceer geen pijnlijke eindstand."
+        ]
+      }
+    },
+    "single_arm_plank_rotation": {
+      "name": "Single Arm Plank Rotation",
+      "muscles": "Core, serratus, rotator cuff en schouderbladcontrole",
+      "setup": "Vloer of een stabiele verhoging. Begin in een hoge plank met brede voetstand.",
+      "movement": "Plaats één hand onder je schouder en houd de vrije hand tegen je borst. Duw actief van de grond weg en roteer romp en heupen langzaam naar een zijwaartse plank. Roteer beheerst terug met de borst naar de grond. Herhaal en wissel van arm.",
+      "cues": "Bewegingskwaliteit gaat voor. Houd de vrije hand tegen de borst.",
+      "avoid": "Zak niet weg in de steunende schouder. Draai niet met een ruk. Ga niet door bij verlies van stabiliteit.",
+      "adjust": "Gebruik zo nodig een stabiele verhoging of begin met één set van vijf per kant. Bouw alleen op bij goede tolerantie tijdens en na de training.",
+      "guide": {
+        "group": "core",
+        "muscle": "Core, serratus, rotator cuff en schouderbladcontrole",
+        "about": "Plaats één hand onder je schouder en houd de vrije hand tegen je borst. Duw actief van de grond weg en roteer romp en heupen langzaam naar een zijwaartse plank. Roteer beheerst terug met de borst naar de grond. Herhaal en wissel van arm.",
+        "equipment": "Vloer of een stabiele verhoging. Begin in een hoge plank met brede voetstand.",
+        "steps": [
+          "Plaats één hand onder je schouder en houd de vrije hand tegen je borst.",
+          "Duw actief van de grond weg en roteer romp en heupen langzaam naar een zijwaartse plank.",
+          "Roteer beheerst terug met de borst naar de grond. Herhaal en wissel van arm."
+        ],
+        "mistakes": [
+          "Zak niet weg in de steunende schouder.",
+          "Draai niet met een ruk.",
+          "Ga niet door bij verlies van stabiliteit."
+        ]
+      }
+    },
+    "dumbbell_grip_regrip": {
+      "name": "Dumbbell Grip Regrip",
+      "muscles": "Vingerflexoren, hand- en onderarmspieren",
+      "setup": "Lichte dumbbell met een geschikte metalen kop die je van bovenaf kunt vastpakken. Kies een veilige ondergrond, weg van je voeten.",
+      "movement": "Pak de dumbbell aan de bovenkop en houd hem verticaal. Verminder de vingerdruk beheerst terwijl je de kop blijft vasthouden. Knijp opnieuw stevig vast en herhaal per hand.",
+      "cues": "Houd de pols zo neutraal mogelijk. Vermijd schokken.",
+      "avoid": "Laat het gewicht nooit losvallen. Vermijd schokken en houd je voeten uit de baan van de dumbbell. Buig je pols niet onnodig.",
+      "adjust": "Stop bij pijn in vingers, pols, elleboog of brachialis. Begin zo nodig met één werkset.",
+      "guide": {
+        "group": "grip",
+        "muscle": "Vingerflexoren, hand- en onderarmspieren",
+        "about": "Pak de dumbbell aan de bovenkop en houd hem verticaal. Verminder de vingerdruk beheerst terwijl je de kop blijft vasthouden. Knijp opnieuw stevig vast en herhaal per hand.",
+        "equipment": "Lichte dumbbell met een geschikte metalen kop die je van bovenaf kunt vastpakken. Kies een veilige ondergrond, weg van je voeten.",
+        "steps": [
+          "Pak de dumbbell aan de bovenkop en houd hem verticaal.",
+          "Verminder de vingerdruk beheerst terwijl je de kop blijft vasthouden.",
+          "Knijp opnieuw stevig vast en herhaal per hand."
+        ],
+        "mistakes": [
+          "Laat het gewicht nooit losvallen.",
+          "Vermijd schokken en houd je voeten uit de baan van de dumbbell.",
+          "Buig je pols niet onnodig."
+        ]
+      }
+    },
+    "push_up": {
+      "name": "Push-up",
+      "muscles": "Borst, triceps en voorste schouder",
+      "setup": "Muur, stabiele verhoogde stang of vloer. Kies een goed verdragen variant.",
+      "movement": "Wall push-up: plaats je handen tegen de muur en houd je lichaam in één lijn. Incline push-up: steun met de handen op een stabiele verhoogde stang. Normale push-up: steun op de vloer. Buig bij iedere variant je ellebogen beheerst en duw weer weg.",
+      "cues": "Deze oefening is optioneel. Test desgewenst direct na de warming-up.",
+      "avoid": "Laat je heupen niet wegzakken. Forceer geen diepte. Schakel niet over naar een moeilijkere variant zolang de huidige klachten geeft.",
+      "adjust": "Ga pas naar een zwaardere variant als de huidige tijdens de training én de volgende dag goed wordt verdragen.",
+      "guide": {
+        "group": "chest",
+        "muscle": "Borst, triceps en voorste schouder",
+        "about": "Wall push-up: plaats je handen tegen de muur en houd je lichaam in één lijn. Incline push-up: steun met de handen op een stabiele verhoogde stang. Normale push-up: steun op de vloer. Buig bij iedere variant je ellebogen beheerst en duw weer weg.",
+        "equipment": "Muur, stabiele verhoogde stang of vloer. Kies een goed verdragen variant.",
+        "steps": [
+          "Wall push-up: plaats je handen tegen de muur en houd je lichaam in één lijn.",
+          "Incline push-up: steun met de handen op een stabiele verhoogde stang.",
+          "Normale push-up: steun op de vloer. Buig bij iedere variant je ellebogen beheerst en duw weer weg."
+        ],
+        "mistakes": [
+          "Laat je heupen niet wegzakken.",
+          "Forceer geen diepte.",
+          "Schakel niet over naar een moeilijkere variant zolang de huidige klachten geeft."
+        ]
+      }
+    },
+    "assisted_eccentric_dumbbell_curl": {
+      "name": "Assisted Eccentric Dumbbell Curl",
+      "muscles": "Linker elleboogflexoren, waaronder de brachialis",
+      "setup": "Dumbbell volgens het voorschrift. Volg de greep en armpositie die de fysiotherapeut heeft opgegeven.",
+      "movement": "Houd de dumbbell met de linkerhand vast. Gebruik de rechterhand om de dumbbell beheerst omhoog te helpen. Laat de dumbbell uitsluitend met de linkerarm langzaam en beheerst zakken. Help opnieuw omhoog met de rechterhand en herhaal volgens voorschrift.",
+      "cues": "De neerwaartse beweging is het doel. Maximaal zes herhalingen per set volgens het voorschrift.",
+      "avoid": "Trek het gewicht niet zelfstandig omhoog met de linkerarm. Laat de neerwaartse beweging niet ongecontroleerd verlopen. Kies gewicht, tempo, rust of aantal sets niet op basis van reguliere progressieregels.",
+      "adjust": "Volg de behandelaar. Bij klachten of hersteladvies kun je dit moment overslaan en de reden noteren.",
+      "guide": {
+        "group": "arms",
+        "muscle": "Linker elleboogflexoren, waaronder de brachialis",
+        "about": "Houd de dumbbell met de linkerhand vast. Gebruik de rechterhand om de dumbbell beheerst omhoog te helpen. Laat de dumbbell uitsluitend met de linkerarm langzaam en beheerst zakken. Help opnieuw omhoog met de rechterhand en herhaal volgens voorschrift.",
+        "equipment": "Dumbbell volgens het voorschrift. Volg de greep en armpositie die de fysiotherapeut heeft opgegeven.",
+        "steps": [
+          "Houd de dumbbell met de linkerhand vast.",
+          "Gebruik de rechterhand om de dumbbell beheerst omhoog te helpen.",
+          "Laat de dumbbell uitsluitend met de linkerarm langzaam en beheerst zakken.",
+          "Help opnieuw omhoog met de rechterhand en herhaal volgens voorschrift."
+        ],
+        "mistakes": [
+          "Trek het gewicht niet zelfstandig omhoog met de linkerarm.",
+          "Laat de neerwaartse beweging niet ongecontroleerd verlopen.",
+          "Kies gewicht, tempo, rust of aantal sets niet op basis van reguliere progressieregels."
+        ]
+      }
     }
   },
   "warmup": {
-    "upper": "3–6 min lichte beweging en 1–2 lichte opwarmsets voor de eerste druk- en trekoefening. Scapular push-ups en dead hangs staan afzonderlijk als werksets in het v2.2-schema.",
-    "lower": "3–5 min rustig bewegen + 1–3 lichte opwarmsets van eerste beenoefening; mobiliseer enkels/heupen indien nodig."
+    "upper": "Enkele minuten lichte algemene beweging en lichte opwarmsets voor de eerste druk- en trekoefening. Test desgewenst voorzichtig een verhoogde push-up. Als je optionele push-ups vroeg uitvoert, registreer je ze bij de ene push-upkaart.",
+    "lower": "Enkele minuten lichte algemene beweging en lichte opwarmsets voor de eerste zware oefening. Mobiliseer zo nodig enkels en heupen."
   },
   "finisher": {
     "upper_b": "1–2 × 15–30 s dead hang, bij voorkeur na laatste oefening; alleen met goed verdragen arm/elleboog. Start ondersteund."
   },
   "progression": {
-    "main": "Double progression: houd gewicht gelijk totdat je alle sets op bovengrens van herhalingen uitvoert met goede techniek en nog circa 2 nette herhalingen over; dan kleinste praktische gewichtsstap.",
-    "variation": "Houd gewichten/herhalingen voor week 1 en week 2 varianten afzonderlijk bij.",
+    "main": "Houd ongeveer 3–4 technisch goede herhalingen over bij reguliere krachttraining. Verhoog pas als je huidige belasting tijdens de training en de volgende dag goed wordt verdragen. Begin nieuwe schouder- en gripoefeningen zo nodig met één werkset. Minder of sla over bij oplopende klachten. Fysiotherapie volgt het voorschrift.",
+    "variation": "Houd verschillende oefeningen en gewichtsdefinities apart. Dezelfde oefening behoudt dezelfde historie in beide weken.",
     "pain": "Stop bij scherpe, duidelijke toenemende pijn of forse piek; controleer reactie later en de dag erna; verlaag/verwissel oefening bij aanhoudende verslechtering."
   },
   "physio": {
     "current": "Linkerarm gemiddeld 3–4/10, rust 2/10, pieken 7/10. Fysiotherapeut adviseert 4–5 keer per week zware excentrische elleboogbuigoefening, maximaal zes herhalingen.",
-    "boundary": "Geen eigen sets, frequentie of gewichten toekennen; exacte voorschrift fysiotherapeut gaat voor en belasting overlapt met overige trek-/gripoefeningen."
+    "boundary": "Geen eigen sets, frequentie of gewichten toekennen; exacte voorschrift fysiotherapeut gaat voor en belasting overlapt met overige trek-/gripoefeningen.",
+    "exercise_id": "assisted_eccentric_dumbbell_curl",
+    "scheduled_per_week": 4,
+    "max_reps": 6,
+    "scheduling": "Eén gepland moment per reguliere krachttraining, doorgaans na de overige oefeningen. Bij vermoeidheid die de kwaliteit beperkt mag dit eerder, volgens aanwijzingen van de behandelaar. Pas andere trek- en gripbelasting zo nodig aan."
   },
   "sources": [
     {

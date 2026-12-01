@@ -27,7 +27,7 @@ test('Pages-build is herhaalbaar, cache verandert bij gewijzigde bron, opslag bl
     for (const file of ['storage.mjs', 'core.mjs', 'program.json', 'manifest.webmanifest']) {
       assert.deepEqual(await readFile(path.join(output, file)), await readFile(path.join(source, file)));
     }
-    assert.deepEqual(JSON.parse(await readFile(path.join(output, 'release.json'))), { version: '2.2.0', commit: 'commit-three', contentHash: second });
+    assert.deepEqual(JSON.parse(await readFile(path.join(output, 'release.json'))), { version: '2.3.0', commit: 'commit-three', contentHash: second });
     const buildModule = await import(new URL('file://' + path.join(output, 'build-info.mjs')));
     assert.deepEqual(buildModule.BUILD, JSON.parse(await readFile(path.join(output, 'release.json'))));
     assert.equal(await readFile(path.join(output, '.nojekyll'), 'utf8'), '');

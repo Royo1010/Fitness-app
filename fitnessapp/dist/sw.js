@@ -1,7 +1,7 @@
 const SCOPE = new URL('./', self.location.href);
 const PREFIX = `ritme:${SCOPE.pathname}:`;
-const CACHE = PREFIX + 'v2.2-ux-updates-20261114';
-const BUILD = { version: '2.2.0', commit: null, contentHash: null };
+const CACHE = PREFIX + 'v2.3-program-20261201';
+const BUILD = { version: '2.3.0', commit: null, contentHash: null };
 const ASSETS = ['./', './index.html', './styles.css', './training.css', './app.mjs', './core.mjs', './progress.mjs', './storage.mjs', './program.json', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './exercise-guides.mjs', './build-info.mjs', './updates.mjs'];
 const PATHS = new Set(ASSETS.map(asset => new URL(asset, SCOPE).pathname));
 self.addEventListener('install', event => {

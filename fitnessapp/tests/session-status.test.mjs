@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createBestSession, createSession, sessionStatus, trainingWeek, trainingSelection, switchChoice } from '../dist/core.mjs';
-const program = JSON.parse(readFileSync(new URL('../dist/program.json', import.meta.url)));
+const program = JSON.parse(readFileSync(new URL('./fixtures/program-v2.2.json', import.meta.url)));
 const create = (day = 'upper_a') => createBestSession(program, day, 2, '2026-11-14');
 
 test('alleen bekijken, lege oude sessies, voorgestelde waarden en keuze wisselen starten geen training', () => {
@@ -39,9 +39,9 @@ test('meerdere echte trainingen mogen bezig zijn; lege latere sessie verdringt g
   empty.updatedAt = '2026-11-14T23:00:00Z';
   const sessions = [a, empty, b], before = structuredClone(sessions);
   const selected = trainingSelection(sessions, trainingWeek(a.date), a.date);
-  assert.equal(selected.rows[0].session.id, a.id);
+  assert.equal(selected.rows.find(row => row.day === 'upper_a').session.id, a.id);
   assert.equal(sessionStatus(selected.rows[0].session), 'active');
   assert.equal(sessionStatus(selected.rows[1].session), 'active');
-  assert.equal(sessionStatus(selected.rows[2].session), 'not-started');
+  assert.equal(sessionStatus(selected.rows.find(row => row.day === 'upper_b').session), 'not-started');
   assert.deepEqual(sessions, before);
 });
