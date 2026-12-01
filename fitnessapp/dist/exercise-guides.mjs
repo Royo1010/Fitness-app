@@ -190,7 +190,10 @@ export const guides = {
 };
 
 export function exerciseGuide(id, instruction) {
-  const extra = guides[id] || {
+  const supplied = instruction.guide;
+  const valid = supplied && ['group', 'muscle', 'about', 'equipment'].every(key => typeof supplied[key] === 'string') &&
+    ['steps', 'mistakes'].every(key => Array.isArray(supplied[key]) && supplied[key].every(line => typeof line === 'string'));
+  const extra = Object.hasOwn(guides, id) ? guides[id] : valid ? supplied : {
     group: 'other', muscle: instruction.muscles || 'Spiergroep uit je bewaarde schema',
     about: instruction.movement, equipment: instruction.setup,
     steps: [instruction.movement], mistakes: [instruction.avoid],

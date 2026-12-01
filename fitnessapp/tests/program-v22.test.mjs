@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {DAYS,createBestSession,trainingWeek,weekFor,canRegister,switchChoice,recordBest,exerciseStats,emptyState,makeBackup,readBackup,validateState,measurement,suggestedSet} from '../dist/core.mjs';
 import {progressReport} from '../dist/progress.mjs';
 const load=file=>JSON.parse(readFileSync(new URL(file,import.meta.url)));
-const program=load('../dist/program.json'),source=load('../sources/fitnessprogramma_v2_2.json'),old=load('./fixtures/program-v2.1.json');
+const program=load('./fixtures/program-v2.2.json'),source=load('../sources/fitnessprogramma_v2_2.json'),old=load('./fixtures/program-v2.1.json');
 test('v2.2 volgt exact de aangeleverde trainingen, voorschriften en vijf wisselingen',()=>{
- assert.deepEqual(DAYS,source.metadata.default_workout_order);
+ assert.deepEqual(program.metadata.default_workout_order,source.metadata.default_workout_order);
  for(const n of [1,2]) for(const workout of source.cycle[`week_${n}`]){
   const day=workout.id.replace(/2$/,''),actual=program.week_programs[n][day];
   assert.equal(actual.length,workout.exercises.length);assert.equal(actual.reduce((s,e)=>s+e.sets,0),{upper_a:18,lower_a:16,upper_b:16,lower_b:17}[day]);

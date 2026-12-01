@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { guides, exerciseGuide, displayName } from '../dist/exercise-guides.mjs';
 import { createBestSession } from '../dist/core.mjs';
 
-const program = JSON.parse(readFileSync(new URL('../dist/program.json', import.meta.url)));
+const program = JSON.parse(readFileSync(new URL('./fixtures/program-v2.2.json', import.meta.url)));
 
 test('alle 37 oefeningen, inclusief alternatieven en historische oefeningen, hebben een tekstgids', () => {
   assert.deepEqual(Object.keys(guides).sort(), Object.keys(program.exercises).sort());

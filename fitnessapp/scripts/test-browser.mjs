@@ -9,11 +9,20 @@ import {testUpdates} from './test-updates.mjs';
 import {testAppearance} from './test-appearance.mjs';
 import {testStartup} from './test-startup.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const profile=await mkdtemp(path.join(tmpdir(),'ritme22-browser-'));
+const profile=await mkdtemp(path.join(tmpdir(),'ritme23-browser-'));
 const legacyProgram=JSON.parse(await readFile(new URL('../tests/fixtures/program-v2.1.json',import.meta.url)));
 let server,context,url=process.env.RITME_BROWSER_URL;
 const errors=[];
-const launch=()=>chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,timezoneId:'Europe/Amsterdam',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+const launch=async()=>{
+ const result=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,timezoneId:'Europe/Amsterdam',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+ // Exercise the iPhone installation instructions, even in Chromium versions
+ // that offer a native install dialog during a long test run.
+ await result.addInitScript(()=>window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  event.stopImmediatePropagation();
+ },{capture:true}));
+ return result;
+};
 const watch=p=>p.on('pageerror',e=>errors.push(e.message));
 const card=(p,id)=>p.locator(`[data-exercise-id="${id}"]`);
 const state=p=>p.evaluate(async()=>{const {LocalStore}=await import('./storage.mjs');const store=await new LocalStore().open();try{return await store.load()}finally{store.db.close()}});
@@ -62,7 +71,7 @@ async function checkCards(p) {
  assert.equal(await p.locator('.exercise-state,.weight-convention,.training-progress-row,[data-training-status]').count(),0);
  for(const text of await cards.locator('.set-check').allTextContents())assert.equal(text.trim(),'');
  assert.doesNotMatch(await p.locator('.training-weekline').textContent(),/weektype|Staat klaar/i);
- assert.equal(await cards.locator('.muscle-badge').count(),await cards.count());
+ assert.equal(await cards.locator('.muscle-badge').count(),await cards.locator(':scope:not(.physio-card)').count());
  for(const text of await cards.locator('.muscle-badge').allTextContents())assert.ok(text.trim().length>3);
  for(const text of await cards.locator('.exercise-name').allTextContents())assert.doesNotMatch(text,/\((?:week|variant)\s*\d/i);
  assert.ok(await p.evaluate(()=>{const app=document.querySelector('#app');return document.documentElement.scrollWidth<=innerWidth&&app.scrollWidth<=app.clientWidth&&scrollY===0}));
@@ -71,7 +80,26 @@ async function checkCards(p) {
  }
 }
 async function pageReady(p){await p.locator('h1').waitFor();}
-async function finish(p){for(const id of await p.locator('.exercise-card').evaluateAll(elements=>elements.map(e=>e.dataset.exerciseCard))){const checkbox=p.locator(`[data-exercise-card="${id}"] .set-check`);if(await checkbox.getAttribute('aria-pressed')==='false'){await checkbox.click();await settled(p);}}assert.ok(await p.locator('.checklist-complete').isVisible());await p.locator('[data-action="finish"]').click();await settled(p);}
+async function finish(p){for(const id of await p.locator('.exercise-card:not(.physio-card):not([data-optional=true])').evaluateAll(elements=>elements.map(e=>e.dataset.exerciseCard))){const checkbox=p.locator(`[data-exercise-card="${id}"] .set-check`);if(await checkbox.getAttribute('aria-pressed')==='false'){await checkbox.click();await settled(p);}}assert.ok(await p.locator('.checklist-complete').isVisible());await p.locator('[data-action="finish"]').click();await settled(p);}
+async function logPhysio(p, count = 1) {
+ const rehab=card(p,'assisted_eccentric_dumbbell_curl');
+ assert.equal(await rehab.locator('[data-physio-status]').textContent(),'Nog niet uitgevoerd');
+ for(let i=0;i<count;i++){
+  await rehab.locator('[data-action="add-physio-set"]').click();
+  const set=rehab.locator('.physio-set').nth(i);
+  assert.equal(await set.locator('[data-set-field="kg"]').inputValue(),'');
+  await set.locator('[data-set-field="kg"]').fill('2,5');
+  await set.locator('[data-set-field="reps"]').fill('7');
+  assert.equal(await set.locator('[data-set-field="reps"]').evaluate(el=>el.validity.valid),false);
+  await set.locator('[data-set-field="reps"]').fill('6');
+  await set.locator('[data-set-field="eccentricSeconds"]').fill('4');
+  assert.equal(await set.locator('[data-action="complete-physio-set"]').getAttribute('aria-pressed'),'false');
+  await set.locator('[data-action="complete-physio-set"]').click();
+  await settled(p);
+  assert.equal(await set.locator('[data-action="complete-physio-set"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await rehab.locator('[data-physio-status]').textContent(),i+1<count?'Deels uitgevoerd':'Uitgevoerd');
+ }
+}
 async function settings(p){await p.locator('.mobile-nav [data-page="more"]').click();await p.locator('.more-list [data-page="settings"]').click();}
 async function download(p,action){const pending=p.waitForEvent('download');await p.locator(`[data-action="${action}"]`).click();const result=await pending;const filename=await result.path();return {result,text:await readFile(filename,'utf8'),filename};}
 try{
@@ -80,9 +108,9 @@ try{
   await new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('Testserver start niet')),10000);server.once('error',reject);server.once('exit',c=>{clearTimeout(t);reject(Error('Testserver gestopt: '+c))});server.stdout.once('data',()=>{clearTimeout(t);resolve()});});
  }
  context=await launch();let p=await context.newPage();watch(p);await p.goto(url);await pageReady(p);
- assert.match(await p.locator('h1').textContent(),/^Upper A2?$/);assert.equal(await p.locator('.set-row').count(),8);assert.equal(await p.locator('.topbar,.warmup-compact,.training-notes').count(),0);
+ assert.match(await p.locator('h1').textContent(),/^Lower A[12]$/);assert.equal(await p.locator('.set-row').count(),7);assert.equal(await p.locator('.topbar,.warmup-compact,.training-notes').count(),0);
  await checkCards(p);await checkContrast(p);
- assert.equal(await card(p,'flat_db_press').locator('.set-check').isEnabled(),true); // Werkt ook vóór 30 november.
+ assert.equal(await card(p,'hack_squat').locator('.set-check').isEnabled(),true); // Werkt ook vóór 30 november.
  for(const width of [320,390,430,1024]){await p.setViewportSize({width,height:844});await checkCards(p);}
  await p.setViewportSize({width:390,height:844});await p.screenshot({path:'/tmp/ritme-ux-training.png'});
  assert.equal(await p.locator('.training-exercise-count').textContent(),'8 oefeningen');
@@ -100,7 +128,7 @@ try{
  await p.evaluate(()=>{const app=document.querySelector('#app');app.scrollTop=app.scrollHeight;});
  assert.ok((await p.locator('.finish-bar').boundingBox()).y+ (await p.locator('.finish-bar').boundingBox()).height <= (await p.locator('.mobile-nav').boundingBox()).y);
  await p.screenshot({path:'/tmp/ritme-ux-afronden.png'});await p.evaluate(()=>{document.querySelector('#app').scrollTop=0;});
- const flat=card(p,'flat_db_press');await flat.locator('[data-set-field="kg"]').fill('20');await flat.locator('[data-set-field="reps"]').fill('10');
+ const flat=card(p,'hack_squat');await flat.locator('[data-set-field="kg"]').fill('20');await flat.locator('[data-set-field="reps"]').fill('10');
  const plus=flat.locator('[data-field="kg"][data-direction="1"]'),minus=flat.locator('[data-field="kg"][data-direction="-1"]');
  await plus.evaluate(el=>window.testStepButton=el);assert.equal(await plus.evaluate(el=>getComputedStyle(el).touchAction),'manipulation');
  const scale=await p.evaluate(()=>visualViewport.scale),point=await plus.boundingBox();await p.touchscreen.tap(point.x+point.width/2,point.y+point.height/2);await p.touchscreen.tap(point.x+point.width/2,point.y+point.height/2);await settled(p);
@@ -116,11 +144,10 @@ try{
  await p.evaluate(()=>document.removeEventListener('click',window.pauseScrollProbe,true));await flat.scrollIntoViewIfNeeded();
  const checkPoint=await flat.locator('.set-check').boundingBox();await p.touchscreen.tap(checkPoint.x+checkPoint.width/2,checkPoint.y+checkPoint.height/2);await p.touchscreen.tap(checkPoint.x+checkPoint.width/2,checkPoint.y+checkPoint.height/2);await settled(p);assert.equal(await p.evaluate(()=>visualViewport.scale),scale);assert.equal(await p.locator('.exercise-done').count(),1);
  await flat.locator('[data-set-field="kg"]').fill('');assert.equal(await flat.locator('.set-check').getAttribute('aria-pressed'),'true');await flat.locator('[data-set-field="kg"]').fill('65');
- await p.reload();await pageReady(p);assert.notEqual(await p.locator('.exercise-card').first().getAttribute('data-exercise-id'),'flat_db_press');
+ await p.reload();await pageReady(p);assert.notEqual(await p.locator('.exercise-card').first().getAttribute('data-exercise-id'),'hack_squat');
  await context.close();context=await launch();p=await context.newPage();watch(p);await p.goto(url);await pageReady(p);
- assert.notEqual(await p.locator('.exercise-card').first().getAttribute('data-exercise-id'),'flat_db_press');assert.equal(await card(p,'flat_db_press').locator('[data-set-field="kg"]').inputValue(),'65');
- await card(p,'flat_db_press').locator('.set-check').click();await settled(p);assert.equal(await p.locator('.exercise-card').first().getAttribute('data-exercise-id'),'flat_db_press');
- await finish(p);assert.match(await p.locator('h1').textContent(),/^Lower A2?$/);assert.equal(await p.locator('.set-row').count(),7);await checkCards(p);
+ assert.notEqual(await p.locator('.exercise-card').first().getAttribute('data-exercise-id'),'hack_squat');assert.equal(await card(p,'hack_squat').locator('[data-set-field="kg"]').inputValue(),'65');
+ await card(p,'hack_squat').locator('.set-check').click();await settled(p);assert.equal(await p.locator('.exercise-card').nth(1).getAttribute('data-exercise-id'),'hack_squat');
  // Dezelfde keuzeplek bewaart beide oefening-ID's en vraagt bevestiging bij eerdere invoer.
  await p.locator('[data-choice-index="0"]').selectOption('barbell_bent_over_row');await settled(p);assert.equal(await p.locator('[data-exercise-id="conventional_deadlift"]').count(),0);
  await card(p,'barbell_bent_over_row').locator('[data-set-field="kg"]').fill('40');await card(p,'barbell_bent_over_row').locator('[data-set-field="reps"]').fill('10');
@@ -129,18 +156,42 @@ try{
  await card(p,'conventional_deadlift').locator('[data-set-field="kg"]').fill('80');await card(p,'conventional_deadlift').locator('[data-set-field="reps"]').fill('6');
  await p.locator('[data-choice-index="0"]').selectOption('barbell_bent_over_row');await p.locator('[data-action="confirm-choice"]').click();await settled(p);assert.equal(await card(p,'barbell_bent_over_row').locator('[data-set-field="kg"]').inputValue(),'40');
  await p.reload();await pageReady(p);assert.equal(await p.locator('[data-choice-index="0"]').inputValue(),'barbell_bent_over_row');assert.equal(await card(p,'barbell_bent_over_row').locator('[data-set-field="kg"]').inputValue(),'40');
- await finish(p);assert.match(await p.locator('h1').textContent(),/^Upper B2?$/);assert.equal(await p.locator('.set-row').count(),7);await checkCards(p);
- const hang=card(p,'dead_hang');await hang.locator('[data-set-field="seconds"]').fill('20');await hang.locator('[data-direction="1"][data-field="seconds"]').click();assert.equal(await hang.locator('[data-set-field="seconds"]').inputValue(),'21');
- await finish(p);assert.match(await p.locator('h1').textContent(),/^Lower B2?$/);await checkCards(p);
+ const rehab=card(p,'assisted_eccentric_dumbbell_curl');
+ await rehab.locator('[data-action="skip-exercise"]').click();
+ await p.locator('[data-action="confirm-skip-exercise"]').click();await settled(p);
+ assert.equal(await rehab.locator('[data-physio-status]').textContent(),'Overgeslagen');
+ assert.equal(await rehab.locator('.physio-set').count(),0);
+ await rehab.locator('[data-action="skip-exercise"]').click();await settled(p);
+ await rehab.locator('summary').click();await rehab.locator('[data-action="edit-physio"]').click();
+ await p.locator('#physio-sets').fill('2');
+ await p.locator('#physio-kg').fill('2,5');
+ await p.locator('#physio-eccentricSeconds').fill('4');
+ await p.locator('#physio-restSeconds').fill('60');
+ await p.locator('[data-action="save-physio-settings"]').click();await settled(p);
+ await logPhysio(p,2);
+ await p.reload();await pageReady(p);assert.equal(await rehab.locator('.physio-set').count(),2);
+ assert.equal(await rehab.locator('[data-physio-status]').textContent(),'Uitgevoerd');
+ await finish(p);assert.match(await p.locator('h1').textContent(),/^Upper A[12]$/);await checkCards(p);
+ assert.equal(await card(p,'push_up').getAttribute('data-optional'),'true');
+ await p.locator('[data-action="workout-prep"]').click();
+ await p.locator('[data-action="jump-exercise"][data-exercise="push_up"]').click();
+ await logPhysio(p,2);
+ await finish(p);assert.match(await p.locator('h1').textContent(),/^Lower B[12]$/);await checkCards(p);
  const carry=card(p,'farmers_carry');await carry.locator('[data-set-field="kg"]').fill('30');await carry.locator('[data-set-field="meters"]').fill('25');
+ await logPhysio(p,2);
+ await finish(p);assert.match(await p.locator('h1').textContent(),/^Upper B[12]$/);await checkCards(p);
+ await p.locator('[data-choice-index="2"]').selectOption('lateral_raise');await settled(p);
+ assert.ok(await card(p,'lateral_raise').isVisible());
+ const hang=card(p,'dead_hang');await hang.locator('[data-set-field="seconds"]').fill('20');await hang.locator('[data-direction="1"][data-field="seconds"]').click();assert.equal(await hang.locator('[data-set-field="seconds"]').inputValue(),'21');
+ await logPhysio(p,2);
  await finish(p);assert.match(await p.locator('h1').textContent(),/week is compleet/);let data=await state(p);assert.equal(data.sessions.filter(s=>s.status==='completed').length,4);
  // Statistieken, grafiekknoppen, schema en alle instructieknoppen.
  await p.locator('.mobile-nav [data-page="schema"]').click();assert.equal(await p.locator('.schema-row .schema-index.done').count(),4);await p.locator('[data-action="week"][data-offset="-1"]').click();await p.locator('[data-action="week"][data-offset="1"]').click();await p.locator('[data-action="week"][data-offset="1"]').click();await p.locator('[data-action="this-week"]').click();
- await p.locator('.mobile-nav [data-page="stats"]').click();await p.locator('#stats-exercise').selectOption('barbell_bent_over_row');assert.match(await p.locator('.stat-grid').textContent(),/40/);await p.locator('#stats-exercise').selectOption('conventional_deadlift');assert.match(await p.locator('.stat-grid').textContent(),/80/);
+ await p.locator('.mobile-nav [data-page="stats"]').click();assert.match(await p.locator('.physio-frequency').textContent(),/4 van 4 uitgevoerd/);await p.locator('#stats-exercise').selectOption('assisted_eccentric_dumbbell_curl');assert.equal(await p.locator('[data-metric="volume"]').count(),0);await p.locator('#stats-exercise').selectOption('barbell_bent_over_row');assert.match(await p.locator('.stat-grid').textContent(),/40/);await p.locator('#stats-exercise').selectOption('conventional_deadlift');assert.match(await p.locator('.stat-grid').textContent(),/80/);
  for(const metric of ['max','volume','reps','average'])await p.locator(`[data-action="chart-metric"][data-metric="${metric}"]`).click();await p.locator('.point').first().click();assert.match(await p.locator('#chart-detail').textContent(),/80/);
  await p.locator('.mobile-nav [data-page="library"]').click();await p.locator('#exercise-search').fill('row');assert.ok(await p.locator('.library-item:visible').count()>0);await p.locator('#exercise-search').fill('');
  const ids=await p.locator('.library-item').evaluateAll(elements=>elements.map(e=>e.dataset.exercise));
- const beforeGuides=await state(p);assert.equal(ids.length,37);
+ const beforeGuides=await state(p);assert.equal(ids.length,46);
  for(const id of ids){
   await p.locator(`.library-item[data-exercise="${id}"]`).click();
   assert.ok(await p.locator('#modal .instruction').count()>=5);
@@ -164,7 +215,7 @@ try{
   await p.locator('#modal [data-action="close-modal"]').first().click();
  }
  assert.deepEqual(await state(p),beforeGuides);
- await p.locator('[data-filter="libraryFilter"]').selectOption('1:lower_a');assert.equal(await p.locator('.library-item:visible').count(),8);
+ await p.locator('[data-filter="libraryFilter"]').selectOption('1:lower_a');assert.equal(await p.locator('.library-item:visible').count(),9);
  await settings(p);
  // Make this race reproducible on fast local machines as well as CI.
  await p.evaluate(async()=>{
@@ -175,7 +226,7 @@ try{
  });
  await selectStoredTheme(p,'dark');await checkContrast(p);await p.screenshot({path:'/tmp/ritme-design-donker.png'});await selectStoredTheme(p,'light');
  const writesBeforeExport=await p.evaluate(()=>window.themeWritesStarted);
- const beforeExport=await state(p),analysis=await download(p,'export-analysis'),report=JSON.parse(analysis.text);assert.equal(report.format,'ritme-progress-analysis');assert.equal(report.sessions.length,4);assert.equal(report.summary.recordedSets,5);
+ const beforeExport=await state(p),analysis=await download(p,'export-analysis'),report=JSON.parse(analysis.text);assert.equal(report.format,'ritme-progress-analysis');assert.equal(report.sessions.length,4);assert.equal(report.summary.recordedSets,13);assert.equal(report.physioByWeek.at(-1).performed,4);
  assert.equal(report.exercises.find(e=>e.exerciseId==='barbell_bent_over_row').personalRecord.kg,40);assert.equal(report.exercises.find(e=>e.exerciseId==='conventional_deadlift').personalRecord.kg,80);
  const backup=await download(p,'export');assert.equal(JSON.parse(backup.text).format,'ritme-backup');const csv=await download(p,'csv');assert.match(csv.text,/barbell_bent_over_row/);assert.match(csv.text,/conventional_deadlift/);assert.deepEqual(await state(p),beforeExport);assert.equal(await p.evaluate(()=>window.themeWritesStarted),writesBeforeExport);await p.evaluate(()=>{window.restoreThemeSave();delete window.restoreThemeSave;});
  await p.locator('[data-action="choose-import"]').click();await p.locator('#import-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(backup.text)});await p.locator('[data-action="confirm-import"]').click();await settled(p);assert.equal((await state(p)).sessions.length,4);
@@ -200,5 +251,5 @@ try{
  await testStartup(context.browser(),url);
  await testAppearance(context.browser(),url,contrast);
  await testUpdates(context.browser());
- console.log('Browser v2.2 geslaagd: snelle plus/min, dubbel-tap zonder zoom, checklist, herstart, vier trainingen/keuze, PR-scheiding, 37 tekstgidsen zonder oefenbeelden, spiergroeplabels, 320–1024px, AA-kleurcontrasten licht/donker, navigatie, thema, anker, downloads/import, opslagfout en offline export.');
+ console.log('Browser v2.3 geslaagd: snelle plus/min, dubbel-tap zonder zoom, checklist, herstart, vier trainingen/keuze, PR-scheiding, 46 tekstgidsen, fysiotherapiedosering en vier unieke fysiotherapiemomenten zonder oefenbeelden, spiergroeplabels, 320–1024px, AA-kleurcontrasten licht/donker, navigatie, thema, anker, downloads/import, opslagfout en offline export.');
 }finally{await context?.close();server?.kill();await rm(profile,{recursive:true,force:true});}

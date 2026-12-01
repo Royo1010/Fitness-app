@@ -333,3 +333,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--focus)}
 @media(max-width:800px){dialog{max-height:min(92dvh,calc(100dvh - var(--safe-top) - 8px))}}
 /* Keep the exact header spacing while hiding the week line in Training. */
 .training-home .training-weekline{visibility:hidden}
+
+/* Fysiotherapie gebruikt dezelfde kaart en bediening als het trainingslogboek. */
+.v2 .workout-prep { min-height: 44px; margin-bottom: 4px; }
+.physio-body { display: grid; gap: 12px; padding: 8px 14px 14px; font-size: 13px; }
+.physio-dosage { display: grid; gap: 4px; margin-bottom: 8px; }
+.physio-set { display: grid; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.physio-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.physio-set .field span { min-height: 2.5em; font-size: 11px; }
+.physio-set .field input { min-width: 0; width: 100%; font-size: 16px; }
+.physio-set > .btn { justify-self: start; }
+.physio-frequency { margin-bottom: 12px; }

@@ -30,6 +30,7 @@ export async function testUpdates(browser) {
   const errors = [];
   try {
     await cp(new URL('../dist/', import.meta.url), source, { recursive: true });
+    await cp(new URL('../tests/fixtures/program-v2.2.json', import.meta.url), path.join(source, 'program.json'));
     const first = await buildPages(source, output, 'update-fixture-a');
     const socket = createServer(); await new Promise(r => socket.listen(0, '127.0.0.1', r));
     const port = socket.address().port; await new Promise(r => socket.close(r));
@@ -44,7 +45,7 @@ export async function testUpdates(browser) {
     context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: 'Europe/Amsterdam' });
     const p = await context.newPage(); p.on('pageerror', e => errors.push(e.message));
     await p.goto(url); await p.locator('h1').waitFor(); await p.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-    const flat = p.locator('[data-exercise-id="flat_db_press"]');
+    const flat = p.locator('[data-exercise-id="conventional_deadlift"]');
     await flat.locator('[data-set-field="kg"]').fill('65'); await flat.locator('[data-set-field="reps"]').fill('10');
     await poll(() => stored(p), s => s.sessions[0]?.exercises[0].sets[0].reps === 10, 'Eerste invoer opgeslagen');
     await p.evaluate(() => localStorage.setItem('ritme-update-fixture', 'behouden'));
@@ -53,10 +54,12 @@ export async function testUpdates(browser) {
     await p.locator('#theme').selectOption('dark');
     await poll(() => stored(p), s => s.settings.theme === 'dark', 'Eigen voorkeur opgeslagen');
     const before = await stored(p);
-    // A real second production artifact, same origin and a changed content hash.
-    await writeFile(path.join(source, 'training.css'), '\n/* update-fixture-b */\n', { flag: 'a' });
+    assert.equal(before.sessions[0].programVersion, '2.2');
+    assert.equal(before.sessions[0].exercises.some(e => e.exerciseId === 'assisted_eccentric_dumbbell_curl'), false);
+    // Publish the v2.3 program to the same origin while a v2.2 session is open.
+    await cp(new URL('../dist/program.json', import.meta.url), path.join(source, 'program.json'));
     const second = await buildPages(source, output, 'update-fixture-b'); assert.notEqual(first, second);
-    await check(p, 'available'); assert.equal(await p.locator('.app-build').textContent(), `Appversie 2.2.0 · build ${first.slice(0, 12)}`);
+    await check(p, 'available'); assert.equal(await p.locator('.app-build').textContent(), `Appversie 2.3.0 · build ${first.slice(0, 12)}`);
     assert.deepEqual(await stored(p), before); // Checking never writes training data or reloads.
     await p.locator('.app-updates').screenshot({path:'/tmp/ritme-ux-updates.png'});
     await p.locator('.mobile-nav [data-page="home"]').click();
@@ -80,6 +83,17 @@ export async function testUpdates(browser) {
     await p.locator('h1').waitFor(); assert.deepEqual(await stored(p), expected);
     assert.equal(await p.evaluate(() => localStorage.getItem('ritme-update-fixture')), 'behouden');
     assert.equal(await flat.locator('[data-set-field="kg"]').inputValue(), '70');
+    assert.equal(await p.locator('.physio-card').count(),0);
+    await p.locator('#active-training').selectOption('upper_a');
+    await p.locator('.physio-card').waitFor();
+    assert.equal((await stored(p)).sessions[0].programVersion,'2.2');
+    await p.locator('#active-training').selectOption('lower_a');
+    await flat.waitFor();
+    await poll(() => stored(p), s => s.settings.trainingFocus?.day === 'lower_a', 'Historische training hervat');
+    const resumed = await stored(p);
+    assert.deepEqual(resumed.sessions,expected.sessions);
+    expected.settings.trainingFocus = resumed.settings.trainingFocus;
+    expected.revision = resumed.revision;
     await settings(p); assert.match(await p.locator('.app-build').textContent(), new RegExp(second.slice(0, 12)));
     assert.equal(await p.locator('#theme').inputValue(),'dark');
     await check(p, 'latest');
@@ -88,7 +102,7 @@ export async function testUpdates(browser) {
     await context.route('**/release.json?*', route => route.fulfill({ status: 503, body: 'Publicatie tijdelijk niet beschikbaar' }));
     await check(p, 'error'); assert.match(await p.locator('[data-update-status]').textContent(), /niet bereikbaar/);
     await context.unroute('**/release.json?*');
-    await context.route('**/release.json?*', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"version":"2.2.0"}' }));
+    await context.route('**/release.json?*', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{"version":"2.3.0"}' }));
     await check(p, 'error'); assert.match(await p.locator('[data-update-status]').textContent(), /niet worden gelezen/);
     await context.unroute('**/release.json?*');
     // A third build may download in the background, but failed saving must block activation.

@@ -1,6 +1,6 @@
 export const ZONE = 'Europe/Amsterdam';
 export const SCHEMA = 1;
-export const DAYS = ['upper_a', 'lower_a', 'upper_b', 'lower_b'];
+export const DAYS = ['lower_a', 'upper_a', 'lower_b', 'upper_b'];
 const DAY_MS = 86400000;
 const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
 
@@ -29,6 +29,63 @@ export function weekFor(anchor, now = new Date()) {
   const weeks = Math.round((Date.parse(monday + 'T12:00:00Z') - Date.parse(anchor + 'T12:00:00Z')) / DAY_MS / 7);
   return { monday, sunday: addDays(monday, 6), variant: ((weeks % 2) + 2) % 2 + 1, weeks };
 }
+export const PHYSIO_ID = 'assisted_eccentric_dumbbell_curl';
+export const PHYSIO_MAX_REPS = 6;
+export const PHYSIO_FIELDS = {
+  sets: { label: 'Aantal sets', min: 1, max: 100, integer: true },
+  kg: { label: 'Gewicht per dumbbell (kg)', min: 0, max: 1000000 },
+  eccentricSeconds: { label: 'Neerwaartse fase (seconden)', min: 0.01, max: 600 },
+  restSeconds: { label: 'Rust (seconden)', min: 0, max: 3600 },
+};
+export const CATEGORY_LABELS = {
+  strength: 'Reguliere krachttraining',
+  stability: 'Stabiliteit',
+  grip: 'Grip',
+  physio: 'Fysiotherapie',
+};
+
+export function exerciseCategory(id) {
+  if (id === PHYSIO_ID) return 'physio';
+  if (['ext_rotation_cable', 'side_lying_ext_rotation', 'single_arm_plank_rotation', 'scapular_pushup'].includes(id)) return 'stability';
+  if (['dumbbell_grip_regrip', 'reverse_wrist_curl', 'farmers_carry', 'dead_hang', 'wrist_curl', 'assisted_hang'].includes(id)) return 'grip';
+  return 'strength';
+}
+
+export function physioPrescription(values) {
+  return Object.fromEntries(Object.entries(PHYSIO_FIELDS).map(([field, rule]) => {
+    const value = parseNumber(values[field]);
+    if (value !== null && (!Number.isFinite(value) || value < rule.min || value > rule.max || rule.integer && !Number.isInteger(value))) {
+      throw new Error('Controleer de waarde voor ' + rule.label.toLowerCase() + '.');
+    }
+    return [field, value];
+  }));
+}
+
+export function physioStatus(entry) {
+  const count = entry.sets.filter(set => validSet(set, entry.measurement)).length;
+  const planned = entry.physioPrescription?.sets;
+  if (entry.skippedReason && (!count || planned && count < planned)) return 'skipped';
+  if (!count) return 'pending';
+  return planned && count < planned ? 'partial' : 'performed';
+}
+
+export function physioWeekCount(sessions, monday, asOf = localDate()) {
+  const days = new Set();
+  for (const session of sessions) {
+    if (session.weekMonday !== monday || session.date > asOf) continue;
+    if (session.exercises.some(entry => entry.exerciseId === PHYSIO_ID && physioStatus(entry) === 'performed')) days.add(session.day);
+  }
+  return days.size;
+}
+
+export function pendingExercises(entries) {
+  return entries.filter(entry => !entry.optional && !exerciseDone(entry));
+}
+
+export function reusableSession(session, program) {
+  return session && (session.programVersion === program.metadata.version || sessionStatus(session) !== 'not-started') ? session : null;
+}
+
 export const PROGRAM_START = '2026-11-30';
 export function isoWeek(date = localDate()) {
   const thursday = addDays(mondayOf(date), 3);
@@ -42,7 +99,7 @@ export function trainingWeek(date = localDate(), anchor = PROGRAM_START) {
   return { ...w, official: true, trainingNumber: w.weeks + 1, iso: isoWeek(w.monday), anchor };
 }
 export function trainingTitle(day, variant) {
-  return ({ lower_a: 'Lower A', upper_a: 'Upper A', lower_b: 'Lower B', upper_b: 'Upper B' })[day] + (variant === 1 ? '' : variant);
+  return ({ lower_a: 'Lower A', upper_a: 'Upper A', lower_b: 'Lower B', upper_b: 'Upper B' })[day] + variant;
 }
 export function recordedBefore(sessions, asOf = localDate()) { return sessions.filter(s => s.date <= asOf); }
 // Viewing/choosing a schema can leave an empty saved session. It is not activity.
@@ -89,6 +146,10 @@ export function parseNumber(value) {
 }
 const weight = (basis, label, extra = {}) => ({ kind: 'weight', basis, label, unit: 'kg', ...extra });
 export function measurement(id) {
+  if (id === PHYSIO_ID) return weight('per_dumbbell', 'kg per dumbbell', { physio: true });
+  if (id === 'dumbbell_grip_regrip') return weight('per_dumbbell', 'kg per dumbbell');
+  if (id === 'single_arm_plank_rotation' || id === 'push_up') return { kind: 'reps', basis: 'bodyweight_plus', label: 'Lichaamsgewicht', unit: 'herh.', optionalWeight: id === 'push_up' };
+  if (id === 'smith_overhead_press' || id === 'smith_upright_row') return weight('machine_stack', 'kg belasting op de Smith machine');
   if (['dead_hang', 'assisted_hang'].includes(id)) return { kind: 'duration', basis: 'bodyweight', label: 'Tijdsduur', unit: 's' };
   if (id === 'farmers_carry') return { kind: 'distance', basis: 'per_hand', label: 'kg per hand', unit: 'm', weightLabel: 'kg per hand' };
   if (['scapular_pushup', 'hanging_knee'].includes(id)) return { kind: 'reps', basis: 'bodyweight_plus', label: 'Lichaamsgewicht', unit: 'herh.', optionalWeight: id === 'hanging_knee' };
@@ -109,7 +170,7 @@ export function emptyState() {
 export function newSet(kind = 'work') {
   return { id: uid(), kind, kg: null, reps: null, seconds: null, meters: null, reserve: null, note: '', completed: false, skipped: false };
 }
-export function exerciseEntry(program, spec, optional = false) {
+export function exerciseEntry(program, spec, optional = spec.optional === true) {
   return { exerciseId: spec.exercise_id, instruction: structuredClone(program.exercises[spec.exercise_id]), prescription: structuredClone(spec), measurement: measurement(spec.exercise_id), optional, skippedReason: null, note: '', sets: Array.from({ length: spec.sets }, () => newSet()) };
 }
 export function createSession(program, day, variant, date = localDate()) {
@@ -122,6 +183,7 @@ export function createBestSession(program, day, variant, date = localDate()) {
   const session = createSession(program, day, variant, date);
   session.recordingMode = 'best';
   for (const entry of session.exercises) {
+    if (entry.exerciseId === PHYSIO_ID) continue;
     entry.recordingMode = 'best'; entry.exerciseCompleted = false;
     entry.sets = [entry.sets[0]];
   }
@@ -161,6 +223,8 @@ export function comparePerformance(a, b, m) {
   return (a[primary] ?? 0) - (b[primary] ?? 0) || (a[secondary] ?? 0) - (b[secondary] ?? 0);
 }
 export function exerciseDone(entry) {
+  if (entry.exerciseId === PHYSIO_ID) return ['performed', 'skipped'].includes(physioStatus(entry));
+  if (entry.skippedReason) return true;
   return entry.exerciseCompleted ?? (entry.sets.length > 0 && entry.sets.every(s => s.completed || s.skipped));
 }
 export function orderedExercises(entries) {
@@ -178,12 +242,14 @@ export function validSet(set, m) {
   if (m.kind === 'duration') return pos(set.seconds);
   if (m.kind === 'distance') return pos(set.meters) && kgValid;
   if (!pos(set.reps) || !Number.isInteger(set.reps)) return false;
+  if (m.physio && (set.reps > PHYSIO_MAX_REPS || set.arm !== 'left' || set.eccentricSeconds != null && (!pos(set.eccentricSeconds) || set.eccentricSeconds > PHYSIO_FIELDS.eccentricSeconds.max))) return false;
   if (m.kind === 'weight') return kgValid;
   return set.kg === null || kgValid;
 }
 export function setError(set, m) {
   const candidate = { ...set, kind: 'work', completed: true, skipped: false };
   if (!validSet(candidate, m)) {
+    if (m.physio) return 'Vul gewicht en 1–6 herhalingen voor de linkerarm in. Vul de neerwaartse tijd alleen in als die bekend is.';
     if (m.kind === 'duration') return 'Vul een geldige tijdsduur in seconden in.';
     if (m.kind === 'distance') return 'Vul gewicht en een afstand groter dan nul in.';
     return m.kind === 'weight' ? 'Vul een geldig gewicht en een heel aantal herhalingen groter dan nul in.' : 'Vul een heel aantal herhalingen groter dan nul en eventueel een geldig gewicht in.';
@@ -203,7 +269,7 @@ export function exerciseStats(sessions, id, options = {}) {
       const sets = entry.sets.filter(s => validSet(s, entry.measurement));
       if (!sets.length) continue;
       const metric = metricFor(entry.measurement);
-      runs.push({ sessionId: session.id, date: session.date, startedAt: session.startedAt, title: session.title, recordingMode: entry.recordingMode || 'sets', basis: entry.measurement.basis, measurement: entry.measurement, sets, average: mean(sets.map(s => s[metric])), loadAverage: mean(sets.filter(s => s.kg !== null).map(s => s.kg)), reps: sets.reduce((a, s) => a + (s.reps ?? 0), 0), volume: entry.measurement.kind === 'weight' ? sets.reduce((a, s) => a + s.kg * s.reps, 0) : null });
+      runs.push({ sessionId: session.id, date: session.date, startedAt: session.startedAt, title: session.title, recordingMode: entry.recordingMode || 'sets', basis: entry.measurement.basis, measurement: entry.measurement, sets, average: mean(sets.map(s => s[metric])), loadAverage: mean(sets.filter(s => s.kg !== null).map(s => s.kg)), reps: sets.reduce((a, s) => a + (s.reps ?? 0), 0), volume: entry.measurement.kind === 'weight' && !['physio', 'stability'].includes(exerciseCategory(id)) ? sets.reduce((a, s) => a + s.kg * s.reps, 0) : null });
     }
   }
   runs.sort((a, b) => a.date.localeCompare(b.date) || a.startedAt.localeCompare(b.startedAt) || a.sessionId.localeCompare(b.sessionId));
@@ -235,10 +301,18 @@ const plain = x => x && typeof x === 'object' && !Array.isArray(x);
 const assert = (ok, msg) => { if (!ok) throw new Error('Ongeldige back-up: ' + msg); };
 const textOk = (s, max = 10000) => typeof s === 'string' && s.length <= max;
 const timestamp = s => typeof s === 'string' && Number.isFinite(Date.parse(s));
+function validatePhysioPrescription(values) {
+  assert(plain(values) && Object.keys(values).every(key => Object.hasOwn(PHYSIO_FIELDS, key)), 'ongeldig fysiotherapievoorschrift.');
+  for (const [field, value] of Object.entries(values)) {
+    const rule = PHYSIO_FIELDS[field];
+    assert(value === null || typeof value === 'number' && Number.isFinite(value) && value >= rule.min && value <= rule.max && (!rule.integer || Number.isInteger(value)), 'ongeldige waarde voor fysiotherapie.');
+  }
+}
 export function validateState(state) {
   assert(plain(state) && state.app === 'ritme' && state.schemaVersion === SCHEMA, 'onbekend bestand of niet-ondersteunde versie.');
   assert(Number.isInteger(state.revision) && state.revision >= 0, 'versie ontbreekt.');
   assert(plain(state.settings) && ['light', 'dark', 'system'].includes(state.settings.theme), 'instellingen ontbreken.');
+  if (state.settings.physio !== undefined) validatePhysioPrescription(state.settings.physio);
   const anchor = state.settings.anchorMonday;
   assert(anchor === null || (isDate(anchor) && mondayOf(anchor) === anchor), 'de startdatum moet een maandag zijn.');
   if (state.settings.weightSteps !== undefined) assert(plain(state.settings.weightSteps) && Object.entries(state.settings.weightSteps).every(([k, v]) => textOk(k, 100) && [.5, 1, 2.5, 5].includes(v)), 'ongeldige gewichtsstap.');
@@ -261,10 +335,16 @@ export function validateState(state) {
     for (const e of allSessionEntries(session)) {
       assert(plain(e) && textOk(e.exerciseId, 100) && e.exerciseId.length > 0 && !exerciseIds.has(e.exerciseId), 'oefening-ID ontbreekt of is dubbel.'); exerciseIds.add(e.exerciseId);
       assert(plain(e.instruction) && ['name', 'muscles', 'setup', 'movement', 'cues', 'avoid', 'adjust'].every(k => textOk(e.instruction[k])), 'oefenuitleg ontbreekt.');
-      assert(plain(e.prescription) && e.prescription.exercise_id === e.exerciseId && Number.isInteger(e.prescription.sets) && e.prescription.sets > 0 && e.prescription.sets <= 100 && textOk(e.prescription.reps, 100) && textOk(e.prescription.rest, 100), 'oefenvoorschrift klopt niet.');
+      assert(plain(e.prescription) && e.prescription.exercise_id === e.exerciseId && (e.exerciseId === PHYSIO_ID ? e.prescription.sets === null && e.prescription.category === 'physio' : Number.isInteger(e.prescription.sets) && e.prescription.sets > 0 && e.prescription.sets <= 100) && textOk(e.prescription.reps, 100) && textOk(e.prescription.rest, 100), 'oefenvoorschrift klopt niet.');
       if (e.prescription.choice_options !== undefined) assert(Array.isArray(e.prescription.choice_options) && e.prescription.choice_options.length === 2 && e.prescription.choice_options.some(o => o.exercise_id === e.exerciseId) && e.prescription.choice_options.every(o => plain(o) && textOk(o.exercise_id,100) && Number.isInteger(o.sets) && o.sets > 0 && textOk(o.reps,100) && textOk(o.rest,100)), 'ongeldige keuzeoefening.');
       const m = e.measurement;
       assert(plain(m) && ['weight', 'duration', 'distance', 'reps'].includes(m.kind) && ['per_dumbbell', 'per_hand', 'machine_stack', 'total_barbell', 'total_external', 'bodyweight', 'bodyweight_plus'].includes(m.basis) && textOk(m.label, 150) && textOk(m.unit, 30), 'meeteenheid klopt niet.');
+      if (e.exerciseId === PHYSIO_ID) {
+        assert(m.physio === true && m.kind === 'weight' && m.basis === 'per_dumbbell' && !e.optional && e.recordingMode === undefined, 'ongeldige fysiotherapieregistratie.');
+        if (e.physioPrescription !== undefined) validatePhysioPrescription(e.physioPrescription);
+      } else {
+        assert(m.physio === undefined, 'onverwachte fysiotherapieregistratie.');
+      }
       const bases = { weight: ['per_dumbbell', 'machine_stack', 'total_barbell', 'total_external'], distance: ['per_hand'], duration: ['bodyweight'], reps: ['bodyweight', 'bodyweight_plus', 'total_external'] };
       assert(bases[m.kind].includes(m.basis) && m.unit === { weight: 'kg', distance: 'm', duration: 's', reps: 'herh.' }[m.kind], 'meettype en gewichtsdefinitie verschillen.');
       assert((e.skippedReason === null || textOk(e.skippedReason, 250)) && textOk(e.note) && typeof e.optional === 'boolean', 'oefeningstatus klopt niet.');
@@ -279,6 +359,10 @@ export function validateState(state) {
         for (const k of ['kg', 'reps', 'seconds', 'meters', 'reserve']) assert(s[k] === null || (typeof s[k] === 'number' && Number.isFinite(s[k]) && s[k] >= 0 && s[k] <= 1000000), 'ongeldige meetwaarde.');
         assert(s.reps === null || Number.isInteger(s.reps), 'herhalingen zijn geen heel getal.');
         assert(s.reserve === null || (Number.isInteger(s.reserve) && s.reserve <= 30), 'herhalingen over kloppen niet.');
+        if (e.exerciseId === PHYSIO_ID) {
+          assert(s.arm === 'left' && (s.reps === null || s.reps >= 1 && s.reps <= PHYSIO_MAX_REPS), 'ongeldige arm of herhalingen voor fysiotherapie.');
+          assert(s.eccentricSeconds === null || typeof s.eccentricSeconds === 'number' && s.eccentricSeconds >= PHYSIO_FIELDS.eccentricSeconds.min && s.eccentricSeconds <= PHYSIO_FIELDS.eccentricSeconds.max, 'ongeldige excentrische duur.');
+        }
         assert(!s.completed || validSet({ ...s, kind: 'work' }, m), 'een afgeronde set bevat ongeldige gegevens.');
       }
     }
@@ -297,6 +381,6 @@ export function mergeBackup(current, incoming, mode = 'merge') {
   if (mode === 'replace') return { ...imported, revision: current.revision };
   if (mode !== 'merge') throw new Error('Onbekende importmethode.');
   const known = new Set(current.sessions.map(s => s.id));
-  const hasCurrentData = current.sessions.length > 0 || current.settings.anchorMonday || current.settings.weightSteps || current.settings.theme !== 'light';
+  const hasCurrentData = current.sessions.length > 0 || current.settings.anchorMonday || current.settings.weightSteps || current.settings.physio || current.settings.theme !== 'light';
   return { ...structuredClone(current), settings: hasCurrentData ? { ...current.settings } : { ...imported.settings }, sessions: [...structuredClone(current.sessions), ...imported.sessions.filter(s => !known.has(s.id))] };
 }

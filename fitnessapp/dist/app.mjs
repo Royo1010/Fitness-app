@@ -1,4 +1,4 @@
-import { ZONE, DAYS, localDate, mondayOf, addDays, weekFor, parseNumber, measurement, reserveText, emptyState, newSet, createBestSession as createSession, exerciseEntry, validSet, setError, metricFor, exerciseStats, weekProgress, weeklyCounts, makeBackup, readBackup, mergeBackup, PROGRAM_START, trainingWeek as calculateTrainingWeek, trainingTitle, trainingSelection, canRegister, suggestedSet, adjustNumber, recordedBefore, bestSetIndex, exerciseDone, orderedExercises, nextExerciseIndex, recordBest, allSessionEntries, choiceHasData, switchChoice, sessionStatus } from './core.mjs';
+import { ZONE, DAYS, localDate, mondayOf, addDays, weekFor, parseNumber, measurement, reserveText, emptyState, newSet, createBestSession as createSession, exerciseEntry, validSet, setError, metricFor, exerciseStats, weekProgress, weeklyCounts, makeBackup, readBackup, mergeBackup, PROGRAM_START, trainingWeek as calculateTrainingWeek, trainingTitle, trainingSelection, canRegister, suggestedSet, adjustNumber, recordedBefore, bestSetIndex, exerciseDone, orderedExercises, nextExerciseIndex, recordBest, allSessionEntries, choiceHasData, switchChoice, sessionStatus, PHYSIO_ID, PHYSIO_MAX_REPS, PHYSIO_FIELDS, CATEGORY_LABELS, exerciseCategory, physioPrescription, physioStatus, physioWeekCount, pendingExercises, reusableSession } from './core.mjs';
 import { progressReport } from './progress.mjs';
 import { LocalStore } from './storage.mjs';
 import { BUILD } from './build-info.mjs';
@@ -104,7 +104,7 @@ function render() {
   const nav = navButton('home', 'Training', 'dumbbell') + navButton('schema', 'Schema', 'calendar') + navButton('stats', 'Statistieken', 'chart') + navButton('library', 'Oefeningen', 'book') + navButton('more', 'Meer', 'more');
   const pageLabel = { home: 'Training', workout: 'Training bekijken', schema: 'Schema', stats: 'Statistieken', history: 'Geschiedenis', library: 'Oefeningen', settings: 'Instellingen', more: 'Meer' }[view.page];
   const body = ({ home: homePage, workout: workoutPage, schema: schemaPage, stats: statsPage, history: historyPage, settings: settingsPage, library: libraryPage, more: morePage }[view.page] || homePage)();
-  app.innerHTML = `<div class="shell v2 ${view.page === 'home' ? 'training-home' : view.page === 'schema' ? 'schema-home' : ''}"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-page="home" aria-label="Ritme, naar Training"><span class="brand-mark">r.</span>ritme<span style="color:#839a69">.</span></a><nav class="nav" aria-label="Hoofdnavigatie">${nav}</nav><div class="sidebar-bottom"><span class="small muted">Ritme 2.2 · Alleen op dit apparaat</span></div></aside><div class="workspace">${['home', 'schema'].includes(view.page) ? '' : `<header class="topbar"><a class="brand mobile-brand" href="#home" data-action="nav" data-page="home" aria-label="Ritme, naar Training"><span class="brand-mark">r.</span>ritme.</a><span class="topbar-title">${pageLabel}</span><div class="topbar-right"><span class="connection ${navigator.onLine ? '' : 'offline'}">${navigator.onLine ? 'Lokaal bewaard' : 'Offline beschikbaar'}</span><button class="icon-btn" data-action="nav" data-page="more" aria-label="Meer opties">${icon('more')}</button></div></header>`}<main class="content ${['home', 'workout'].includes(view.page) ? 'training-content' : ''}" id="main"><div id="storage-error"></div>${body}</main></div><nav class="mobile-nav" aria-label="Hoofdnavigatie">${nav}</nav></div><div id="timer-slot"></div>`;
+  app.innerHTML = `<div class="shell v2 ${view.page === 'home' ? 'training-home' : view.page === 'schema' ? 'schema-home' : ''}"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-page="home" aria-label="Ritme, naar Training"><span class="brand-mark">r.</span>ritme<span style="color:#839a69">.</span></a><nav class="nav" aria-label="Hoofdnavigatie">${nav}</nav><div class="sidebar-bottom"><span class="small muted">Ritme 2.3 · Alleen op dit apparaat</span></div></aside><div class="workspace">${['home', 'schema'].includes(view.page) ? '' : `<header class="topbar"><a class="brand mobile-brand" href="#home" data-action="nav" data-page="home" aria-label="Ritme, naar Training"><span class="brand-mark">r.</span>ritme.</a><span class="topbar-title">${pageLabel}</span><div class="topbar-right"><span class="connection ${navigator.onLine ? '' : 'offline'}">${navigator.onLine ? 'Lokaal bewaard' : 'Offline beschikbaar'}</span><button class="icon-btn" data-action="nav" data-page="more" aria-label="Meer opties">${icon('more')}</button></div></header>`}<main class="content ${['home', 'workout'].includes(view.page) ? 'training-content' : ''}" id="main"><div id="storage-error"></div>${body}</main></div><nav class="mobile-nav" aria-label="Hoofdnavigatie">${nav}</nav></div><div id="timer-slot"></div>`;
   applyTheme(); renderError(); updateSaveStatus(); renderTimer(); renderUpdateStatus();
 }
 function renderError() {
@@ -153,9 +153,9 @@ function schemaRows(w, selection = trainingSelection(state.sessions, w)) {
 }
 function schemaPage() {
   const w = selectedWeek(), selection = trainingSelection(state.sessions, w);
-  return `<div class="page-intro compact"><h1>Schema</h1></div><div class="schema-week-picker"><button class="icon-btn" data-action="week" data-offset="-1" aria-label="Vorige kalenderweek">${icon('left')}</button><h2>${schemaWeekLabel(w)}</h2><button class="icon-btn" data-action="week" data-offset="1" aria-label="Volgende kalenderweek">${icon('right')}</button></div><div class="row between schema-week-meta"><span>${selection.completed} van 4 afgerond</span><button class="link-btn" data-action="this-week">${view.weekOffset ? 'Naar huidige week' : 'Huidige week'}</button></div>${schemaRows(w, selection)}<div class="rotation-note">${icon('reset')}<p>Je programma wisselt automatisch per week. De volgorde is Upper A, Lower A, Upper B, Lower B. Jij kiest je trainingsdagen.</p></div>`;
+  return `<div class="page-intro compact"><h1>Schema</h1></div><div class="schema-week-picker"><button class="icon-btn" data-action="week" data-offset="-1" aria-label="Vorige kalenderweek">${icon('left')}</button><h2>${schemaWeekLabel(w)}</h2><button class="icon-btn" data-action="week" data-offset="1" aria-label="Volgende kalenderweek">${icon('right')}</button></div><div class="row between schema-week-meta"><span>${selection.completed} van 4 afgerond</span><button class="link-btn" data-action="this-week">${view.weekOffset ? 'Naar huidige week' : 'Huidige week'}</button></div>${schemaRows(w, selection)}<div class="rotation-note">${icon('reset')}<p>Je programma wisselt automatisch per week. De volgorde is Lower A, Upper A, Lower B, Upper B. Jij kiest je trainingsdagen.</p></div>`;
 }
-function focusFor(day) { return ({ lower_a: 'Keuzeoefening, benen, core & schouderrotatie', upper_a: 'Borst, rug, schouders & armen', lower_b: 'Billen, benen, core & grip', upper_b: 'Borst, rug, schouders, armen & hangen' })[day]; }
+function focusFor(day) { return ({ lower_a: 'Keuzeoefening, benen, core & schouderrotatie', upper_a: 'Schouderkracht, bovenrug & stabiliteit', lower_b: 'Billen, benen, core & grip', upper_b: 'Rug, schouders, trapezius & grip' })[day]; }
 function workoutContext() {
   const home = view.page === 'home';
   const week = home ? currentWeek() : trainingWeek(view.date || localDate());
@@ -163,14 +163,15 @@ function workoutContext() {
   const focus = state.settings.trainingFocus;
   const remembered = focus?.weekMonday === week.monday && !selection.rows.find(r => r.day === focus.day)?.completed ? focus.day : null;
   const day = home ? (view.manualWeek === week.monday ? view.manualDay : null) || remembered || selection.next || DAYS[0] : view.day || DAYS[0];
-  const existing = state.sessions.find(s => s.id === view.sessionId) || (home ? selection.rows.find(r => r.day === day)?.session : null);
+  const selected = selection.rows.find(r => r.day === day)?.session;
+  const existing = state.sessions.find(s => s.id === view.sessionId) || (home ? reusableSession(selected, program) : null);
   const variant = existing?.variant || (home ? week.variant : Number(view.variant) || week.variant);
   const date = existing?.date || (home ? localDate() : view.date || localDate());
   const key = `${day}:${variant}:${date}`;
   if (!existing && view.draftKey !== key) { view.draft = createSession(program, day, variant, date); view.draftKey = key; }
   const draft = existing || view.draft;
   const editable = !fatalError && (existing ? existing.status !== 'completed' && !view.browsing && existing.date <= localDate() : !view.browsing && canRegister(date));
-  return { s: existing || null, draft, day, variant, date, week, title: titleFor(day, variant), entries: draft.exercises, editable };
+  return { s: existing || null, draft, day, variant, date, week, title: view.fromHistory && existing ? existing.title : titleFor(day, variant), entries: draft.exercises, editable };
 }
 function ensureSession() {
   const ctx = workoutContext();
@@ -184,36 +185,82 @@ function ensureSession() {
 function workoutPage() {
   const ctx = workoutContext(), { s, day, variant, title, entries, week, editable } = ctx;
   const completed = s?.status === 'completed';
-  const valid = entries.filter(exerciseDone).length;
+  const pending = pendingExercises(entries).length;
   const total = entries.length;
   const selection = trainingSelection(state.sessions, week);
   const current = week.monday === currentWeek().monday;
   return `${view.page === 'workout' ? `<button class="back" data-action="nav" data-page="${view.fromHistory ? 'history' : 'schema'}">${icon('back')}${view.fromHistory ? 'Geschiedenis' : 'Schema'}</button>` : ''}<div class="training-weekline">${weekLabel(week)}</div><div class="training-title-row"><div><h1>${esc(title)}</h1><p>${focusFor(day)}</p></div>${view.page === 'home' ? `<label class="training-switch"><span class="sr-only">Andere training kiezen</span><select id="active-training" aria-label="Andere training kiezen">${selection.rows.map(r => `<option value="${r.day}" ${day === r.day ? 'selected' : ''}>${r.title}${r.completed ? ' ✓' : ''}</option>`).join('')}</select></label>` : ''}</div>
     <p class="training-exercise-count">${total} oefeningen</p>
+    ${ctx.draft.programVersion === '2.3' ? `<button class="link-btn workout-prep" data-action="workout-prep">${icon('spark')}Warming-up & herstel</button>` : ''}
     ${view.page === 'workout' && current && week.official && !completed && !view.fromHistory ? `<button class="btn primary wide choose-training" data-action="choose-workout">${icon('play')}Deze training kiezen</button>` : ''}
     ${completed ? `<button class="btn outline wide choose-training" data-action="reopen">${icon('reset')}Voltooiing herstellen / registratie aanpassen</button>` : ''}
     ${!week.official && !s ? `<p class="preview-note">Voorbeeld · je kunt je programma bekijken; registraties zijn nog niet actief.</p>` : ''}
     <div class="exercise-list">${orderedExercises(entries).map(({ entry, index }) => exerciseCard(entry, index, ctx)).join('')}</div>
-    ${ctx.draft.programVersion !== '2.2' && day === 'upper_b' && !entries.some(e => e.exerciseId === 'dead_hang') ? `<div class="optional-finisher"><div><strong>Dead hang · optioneel</strong><p>${esc(program.finisher.upper_b)}</p></div><button class="icon-btn" data-action="exercise-info" data-exercise="dead_hang" aria-label="Uitleg optionele dead hang">${icon('info')}</button>${editable ? '<button class="btn outline" data-action="add-finisher">Toevoegen</button>' : ''}</div>` : ''}
-    ${valid === total ? '<p class="checklist-complete" role="status">Alle oefeningen afgerond. Klaar om je training af te sluiten.</p>' : ''}
+    ${!['2.2', '2.3'].includes(ctx.draft.programVersion) && day === 'upper_b' && !entries.some(e => e.exerciseId === 'dead_hang') ? `<div class="optional-finisher"><div><strong>Dead hang · optioneel</strong><p>${esc(program.finisher.upper_b)}</p></div><button class="icon-btn" data-action="exercise-info" data-exercise="dead_hang" aria-label="Uitleg optionele dead hang">${icon('info')}</button>${editable ? '<button class="btn outline" data-action="add-finisher">Toevoegen</button>' : ''}</div>` : ''}
+    ${pending === 0 ? '<p class="checklist-complete" role="status">Klaar om je training af te sluiten.</p>' : ''}
     ${editable ? `<div class="finish-bar" aria-label="Training bewaren of afronden"><button class="icon-btn pause-training" data-action="pause" aria-label="${s?.status === 'paused' ? 'Training hervatten' : 'Training pauzeren en bewaren'}" aria-pressed="${s?.status === 'paused'}">${icon(s?.status === 'paused' ? 'play' : 'pause')}</button><button class="btn primary" data-action="finish">${icon('check')}Training afronden</button></div>` : ''}
     ${s ? `<div class="session-bottom-actions"><button class="btn quiet" data-action="session-options">${icon('more')}Registratie beheren</button></div>` : ''}`;
 }
 function muscleBadge(id, instruction) {
   const g = exerciseGuide(id, instruction);
-  return `<span class="muscle-badge" data-muscle-group="${g.group}">${esc(g.muscle)}</span>`;
+  return `<span class="muscle-badge" data-muscle-group="${esc(g.group)}">${esc(g.muscle)}</span>`;
 }
 function exerciseCard(e, ei, ctx) {
+  if (e.exerciseId === PHYSIO_ID) return physioCard(e, ei, ctx);
   const m = e.measurement, p = e.prescription, done = exerciseDone(e), si = view.bestIndices?.[ctx.draft.id + ':' + ei] ?? bestSetIndex(e);
   const single = m.kind === 'duration' || m.kind === 'reps' && !m.optionalWeight;
   const next = !done && ei === nextExerciseIndex(ctx.entries);
-  return `<section class="exercise-card exercise-compact ${done ? 'exercise-done' : next ? 'exercise-next' : ''} ${single ? 'single-measure' : ''}" data-exercise-card="${ei}" data-exercise-id="${e.exerciseId}" aria-labelledby="exercise-title-${ei}">
-    <header class="exercise-top"><span class="exercise-number ${done ? 'done' : ''}">${done ? icon('check') : String(ei + 1).padStart(2, '0')}</span><div class="exercise-heading"><button class="exercise-name" id="exercise-title-${ei}" data-action="exercise-info" data-exercise="${e.exerciseId}" data-ei="${ei}">${esc(displayName(e.instruction.name))}</button>${muscleBadge(e.exerciseId, e.instruction)}</div><button class="icon-btn exercise-info" data-action="exercise-info" data-exercise="${e.exerciseId}" data-ei="${ei}" aria-label="Uitleg en prestaties: ${esc(displayName(e.instruction.name))}">${icon('info')}</button></header>
+  return `<section class="exercise-card exercise-compact ${done ? 'exercise-done' : next ? 'exercise-next' : ''} ${single ? 'single-measure' : ''}" data-exercise-card="${ei}" data-exercise-id="${e.exerciseId}" data-optional="${e.optional}" aria-labelledby="exercise-title-${ei}">
+    <header class="exercise-top"><span class="exercise-number ${done ? 'done' : ''}">${done ? icon('check') : String(ei + 1).padStart(2, '0')}</span><div class="exercise-heading"><button class="exercise-name" id="exercise-title-${ei}" data-action="exercise-info" data-exercise="${e.exerciseId}" data-ei="${ei}">${esc(displayName(e.instruction.name))}</button>${muscleBadge(e.exerciseId, e.instruction)}${e.optional ? '<span class="tag soft">Optioneel</span>' : ''}</div><button class="icon-btn exercise-info" data-action="exercise-info" data-exercise="${e.exerciseId}" data-ei="${ei}" aria-label="Uitleg en prestaties: ${esc(displayName(e.instruction.name))}">${icon('info')}</button></header>
     <div class="exercise-prescription"><strong>${p.sets} × ${esc(p.reps)}</strong><span>${icon('clock')}${esc(p.rest)} rust</span></div>
     <p class="effort-instruction">${esc(p.effort || reserveText(e.exerciseId))}</p>
+    ${e.skippedReason ? `<p class="small muted">${esc(e.skippedReason)}</p>` : ''}
+    ${ctx.editable && ctx.draft.programVersion === '2.3' ? `<button class="link-btn" data-action="skip-exercise" data-ei="${ei}">${e.skippedReason ? 'Overslaan opheffen' : 'Oefening overslaan'}</button>` : ''}
     ${p.choice_options ? `<label class="exercise-choice"><span>Kies één oefening</span><select data-choice-index="${ei}" aria-label="Keuzeoefening" ${!ctx.editable ? 'disabled' : ''}>${p.choice_options.map(option => `<option value="${option.exercise_id}" ${e.exerciseId === option.exercise_id ? 'selected' : ''}>${esc(displayName(option.name))}</option>`).join('')}</select></label>` : ''}
-    <div class="exercise-body"><div class="best-label">Beste set</div><div class="set-head compact-set-head"><span>${m.kind === 'duration' ? 'Seconden' : m.kind === 'reps' && !m.optionalWeight ? 'Herhalingen' : m.kind === 'distance' ? 'Kg per hand' : m.basis === 'per_dumbbell' ? 'Kg / dumbbell' : m.optionalWeight ? 'Extra kg · opt.' : m.basis === 'total_barbell' ? 'Kg incl. stang' : 'Kg machine'}</span><span>${single ? '' : m.kind === 'distance' ? 'Meters' : 'Herhalingen'}</span><span class="sr-only">Oefening afvinken</span></div>${setRow(e.sets[si], si, ei, e, !ctx.editable, ctx)}</div></section>`;
+    <div class="exercise-body"><div class="best-label">Beste set</div><div class="set-head compact-set-head"><span>${m.kind === 'duration' ? 'Seconden' : m.kind === 'reps' && !m.optionalWeight ? 'Herhalingen' : m.kind === 'distance' ? 'Kg per hand' : m.basis === 'per_dumbbell' ? 'Kg / dumbbell' : m.optionalWeight ? 'Extra kg · opt.' : m.basis === 'total_barbell' ? 'Kg incl. stang' : 'Kg machine'}</span><span>${single ? '' : m.kind === 'distance' ? 'Meters' : 'Herhalingen'}</span><span class="sr-only">Oefening afvinken</span></div>${setRow(e.sets[si], si, ei, e, !ctx.editable || Boolean(e.skippedReason), ctx)}</div></section>`;
 }
+function physioCard(entry, index, ctx) {
+  const prescription = entry.physioPrescription ?? state.settings.physio ?? {};
+  const labels = { performed: 'Uitgevoerd', pending: 'Nog niet uitgevoerd', partial: 'Deels uitgevoerd', skipped: 'Overgeslagen' };
+  const last = exerciseStats(recordedSessions(), PHYSIO_ID, {
+    excludeSession: ctx.draft.id, before: ctx.date, basis: entry.measurement.basis
+  }).latest?.sets.at(-1);
+  const fields = Object.entries(PHYSIO_FIELDS).map(([field, rule]) =>
+    `<span>${rule.label}: ${prescription[field] == null ? 'volgens voorschrift' : num(prescription[field])}</span>`).join('');
+  const editable = ctx.editable && !entry.skippedReason;
+  return `<section class="exercise-card exercise-compact physio-card ${exerciseDone(entry) ? 'exercise-done' : ''}" data-exercise-card="${index}" data-exercise-id="${PHYSIO_ID}" aria-labelledby="exercise-title-${index}">
+    <header class="exercise-top"><span class="exercise-number">${index + 1}</span><div class="exercise-heading">
+      <button class="exercise-name" id="exercise-title-${index}" data-action="exercise-info" data-exercise="${PHYSIO_ID}" data-ei="${index}">${esc(entry.instruction.name)}</button><span class="tag soft">Fysiotherapie</span>
+    </div><button class="icon-btn exercise-info" data-action="exercise-info" data-exercise="${PHYSIO_ID}" data-ei="${index}" aria-label="Uitleg fysiotherapie">${icon('info')}</button></header>
+    <div class="physio-body">
+      <p class="row wrap"><strong data-physio-status>${labels[physioStatus(entry)]}</strong><span>Linkerarm · max. 6 herhalingen per set</span></p>
+      ${entry.skippedReason ? `<p>${esc(entry.skippedReason)}</p>` : ''}
+      <details class="guide-disclosure"><summary>Voorschrift & volgorde</summary><div class="physio-dosage">${fields}</div><p>${esc(program.physio.scheduling)}</p><p>Greep en armpositie volgens voorschrift van je fysiotherapeut.</p>${ctx.editable ? `<button class="link-btn" data-action="edit-physio" data-ei="${index}">Voorschrift instellen</button>` : ''}</details>
+      ${last ? `<p class="muted">Laatst gebruikt · ${num(last.kg)} kg per dumbbell</p>` : ''}
+      ${entry.sets.map((set, i) => physioSetRow(set, index, i, editable)).join('')}
+      <div class="row wrap">${editable ? `<button class="btn outline" data-action="add-physio-set" data-ei="${index}">${icon('plus')}Set toevoegen</button>${prescription.restSeconds ? `<button class="btn quiet" data-action="rest" data-ei="${index}">${icon('clock')}Rust · ${num(prescription.restSeconds)} s</button>` : ''}` : ''}
+      ${ctx.editable ? `<button class="btn quiet" data-action="skip-exercise" data-ei="${index}">${entry.skippedReason ? 'Overslaan opheffen' : 'Overslaan wegens klachten of herstel'}</button>` : ''}</div>
+    </div></section>`;
+}
+function physioSetRow(set, index, setIndex, editable) {
+  const key = entryKey(index, setIndex);
+  const label = `Fysiotherapie set ${setIndex + 1}`;
+  const field = (name, title, mode) => `<label class="field"><span>${title}</span><input type="text" inputmode="${mode}" maxlength="12" data-set-field="${name}" ${key} aria-label="${label}: ${title}" value="${inputNum(set[name])}" placeholder="—" ${editable ? '' : 'readonly'}></label>`;
+  return `<div class="physio-set"><div class="row between"><strong>Set ${setIndex + 1} · linkerarm</strong>${editable ? `<button class="icon-btn" data-action="remove-set" ${key} aria-label="${label} verwijderen">${icon('trash')}</button>` : ''}</div>
+    <div class="physio-fields">${field('kg', 'Kg / dumbbell', 'decimal')}${field('reps', 'Herhalingen', 'numeric')}${field('eccentricSeconds', 'Zakfase in s · opt.', 'decimal')}</div>
+    <label class="field"><span>Opmerking · optioneel</span><input type="text" maxlength="10000" data-set-field="note" ${key} value="${esc(set.note)}" ${editable ? '' : 'readonly'}></label>
+    <button class="btn ${set.completed ? 'outline' : 'primary'}" data-action="complete-physio-set" ${key} aria-pressed="${set.completed}" ${editable ? '' : 'disabled'}>${icon('check')}${set.completed ? 'Set heropenen' : 'Set registreren'}</button></div>`;
+}
+function showPhysioSettings(index) {
+  const entry = Number.isInteger(index) ? workoutContext().entries[index] : null;
+  const prescription = entry?.physioPrescription ?? state.settings.physio ?? {};
+  showModal(dialogContent('Fysiotherapievoorschrift', `
+    <p>Vul alleen waarden in die je fysiotherapeut heeft opgegeven. Laat de overige velden leeg.</p>
+    <div class="form-grid space-top">${Object.entries(PHYSIO_FIELDS).map(([name, rule]) => `<div class="field"><label for="physio-${name}">${rule.label}</label><input id="physio-${name}" type="text" inputmode="${rule.integer ? 'numeric' : 'decimal'}" value="${inputNum(prescription[name])}" maxlength="12" placeholder="Volgens voorschrift"></div>`).join('')}</div>
+    <p class="small space-top">Greep en armpositie volgens je fysiotherapeut. Het maximum blijft 6 herhalingen per set.</p>
+    <div class="modal-actions"><button class="btn primary" data-action="save-physio-settings" data-ei="${Number.isInteger(index) ? index : ''}">Voorschrift bewaren</button></div>`));
+}
+
 function quickWeights(id) {
   if (['ext_rotation_cable', 'side_lying_ext_rotation', 'wrist_curl', 'reverse_wrist_curl'].includes(id)) return [.5, 1, 2.5, 5];
   if (['lateral_raise', 'db_curl', 'hammer_curl'].includes(id)) return [2.5, 5, 7.5, 10];
@@ -227,6 +274,7 @@ function setRow(st = newSet(), si, ei, entry, readonly, ctx) {
   const field = (name, label) => {
     const value = st[name] ?? proposal[name];
     const suggested = st[name] === null && value !== null;
+    if (name === 'reps' && /per arm|per kant/.test(entry.prescription.reps)) label = 'herhalingen per arm / kant';
     return `<div class="number-stepper ${suggested ? 'suggested' : ''}"><button data-action="step" data-field="${name}" data-direction="-1" ${key} aria-label="Beste set: ${label} verlagen" ${readonly ? 'disabled' : ''}>−</button><input type="text" inputmode="${name === 'reps' ? 'numeric' : 'decimal'}" autocomplete="off" maxlength="12" data-set-field="${name}" ${key} data-proposed="${suggested}" value="${esc(inputNum(value))}" aria-label="Beste set: ${label}" placeholder="—" ${readonly ? 'readonly' : ''}><button data-action="step" data-field="${name}" data-direction="1" ${key} aria-label="Beste set: ${label} verhogen" ${readonly ? 'disabled' : ''}>+</button></div>`;
   };
   return `<div class="set-row ${exerciseDone(entry) ? 'completed' : ''}">${m.kind === 'duration' ? field('seconds', 'seconden') + '<span></span>' : m.kind === 'reps' && !m.optionalWeight ? field('reps', 'herhalingen') + '<span></span>' : field('kg', m.label) + field(m.kind === 'distance' ? 'meters' : 'reps', m.kind === 'distance' ? 'meters' : 'herhalingen')}<button class="set-check ${exerciseDone(entry) ? 'checked' : ''}" data-action="complete-exercise" ${key} aria-label="${esc(displayName(entry.instruction.name))} ${exerciseDone(entry) ? 'opnieuw openen' : 'afronden'}" aria-pressed="${exerciseDone(entry)}" ${readonly ? 'disabled' : ''}>${icon('check')}</button></div>`;
@@ -236,7 +284,7 @@ function exerciseOptions(ei) {
   showModal(dialogContent(esc(displayName(e.instruction.name)), `<p class="lead" style="font-size:12px">${esc(reserveText(e.exerciseId))}</p><p class="lead" style="font-size:12px">Links + rechts vormen bij eenzijdige oefeningen samen één set. Noteer verschillen in de setnotitie.</p>${e.sets.map((st, si) => `<details class="set-option"><summary>Set ${si + 1} · ${st.completed ? 'afgerond' : st.skipped ? 'overgeslagen' : 'open'}</summary><div class="form-grid"><div class="field"><label for="reserve-${ei}-${si}">Herhalingen over</label><input id="reserve-${ei}-${si}" type="text" inputmode="numeric" data-set-field="reserve" ${entryKey(ei, si)} value="${esc(inputNum(st.reserve))}"></div><div class="field"><label for="kind-${ei}-${si}">Type set</label><select id="kind-${ei}-${si}" data-set-field="kind" ${entryKey(ei, si)}><option value="work" ${st.kind === 'work' ? 'selected' : ''}>Werkset</option><option value="warmup" ${st.kind === 'warmup' ? 'selected' : ''}>Opwarmset</option></select></div></div><div class="field"><label for="note-${ei}-${si}">Setnotitie</label><input type="text" id="note-${ei}-${si}" data-set-field="note" ${entryKey(ei, si)} value="${esc(st.note)}"></div><div class="row wrap"><button class="btn outline" data-action="skip-set" ${entryKey(ei, si)}>${st.skipped ? 'Toch uitvoeren' : 'Set overslaan'}</button><button class="btn danger" data-action="remove-set" ${entryKey(ei, si)}>Set verwijderen</button></div></details>`).join('')}<div class="field space-top"><label for="option-exercise-note">Oefeningnotitie</label><textarea id="option-exercise-note" data-exercise-note data-ei="${ei}">${esc(e.note)}</textarea></div><button class="btn outline space-top" data-action="skip-exercise" data-ei="${ei}">${e.skippedReason ? 'Overslaan opheffen' : 'Oefening overslaan'}</button>`));
 }
 function morePage() {
-  return `<div class="page-intro compact"><h1>Meer</h1><span class="tag soft">Ritme 2.2</span></div><div class="more-list"><button data-action="nav" data-page="history">${icon('history')}<span><strong>Geschiedenis</strong><small>Trainingen terugkijken en achteraf invoeren</small></span>${icon('right')}</button><button data-action="nav" data-page="settings">${icon('settings')}<span><strong>Instellingen & back-ups</strong><small>Weergave, exporteren en herstellen</small></span>${icon('right')}</button><button data-action="export">${icon('download')}<span><strong>Back-up downloaden</strong><small>Je volledige logboek als JSON</small></span>${icon('right')}</button><button data-action="install">${icon('plus')}<span><strong>Op je beginscherm</strong><small>Ritme installeren en offline gebruiken</small></span>${icon('right')}</button></div><p class="local-data-note">${icon('shield')}Je gegevens blijven op dit apparaat. Er is geen automatische synchronisatie. Bewaar regelmatig een back-up.</p>`;
+  return `<div class="page-intro compact"><h1>Meer</h1><span class="tag soft">Ritme 2.3</span></div><div class="more-list"><button data-action="nav" data-page="history">${icon('history')}<span><strong>Geschiedenis</strong><small>Trainingen terugkijken en achteraf invoeren</small></span>${icon('right')}</button><button data-action="nav" data-page="settings">${icon('settings')}<span><strong>Instellingen & back-ups</strong><small>Weergave, exporteren en herstellen</small></span>${icon('right')}</button><button data-action="export">${icon('download')}<span><strong>Back-up downloaden</strong><small>Je volledige logboek als JSON</small></span>${icon('right')}</button><button data-action="install">${icon('plus')}<span><strong>Op je beginscherm</strong><small>Ritme installeren en offline gebruiken</small></span>${icon('right')}</button></div><p class="local-data-note">${icon('shield')}Je gegevens blijven op dit apparaat. Er is geen automatische synchronisatie. Bewaar regelmatig een back-up.</p>`;
 }
 function libraryPage() {
   const category = view.libraryFilter || 'all', search = view.librarySearch || '';
@@ -252,6 +300,7 @@ function libraryMatches(id, query = view.librarySearch || '') {
 }
 
 function performanceText(set, m) {
+  if (m.physio) return `${num(set.kg)} kg × ${num(set.reps)} herh. links${set.eccentricSeconds == null ? '' : ' · ' + num(set.eccentricSeconds) + ' s zakfase'}`;
   if (m.kind === 'duration') return `${num(set.seconds)} s`;
   if (m.kind === 'distance') return `${num(set.kg)} kg × ${num(set.meters)} m`;
   return `${set.kg !== null ? num(set.kg) + ' kg × ' : ''}${num(set.reps)} herh.`;
@@ -267,15 +316,17 @@ function statsPage() {
   const cutoff = view.period === 'all' ? '1900-01-01' : addDays(localDate(), -Number(view.period));
   const stats = { ...all, runs: all.runs.filter(r => r.date >= cutoff && r.date <= localDate()) };
   const key = metricFor(m), unit = m.unit;
+  const category = exerciseCategory(id);
   const completed = recordedSessions().filter(s => s.status === 'completed').length;
   const weeks = weeklyCounts(recordedSessions(), addDays(mondayOf(), -49), localDate());
   const metricName = { average: m.kind === 'weight' ? 'Gemiddeld geregistreerd gewicht' : m.kind === 'duration' ? 'Gemiddelde tijdsduur' : m.kind === 'distance' ? 'Gemiddelde afstand' : 'Gemiddeld aantal herhalingen', max: 'Hoogste waarde per uitvoering', reps: 'Herhalingen per uitvoering', volume: 'Volume geregistreerde sets', load: 'Gemiddeld gewicht per hand' }[view.chartMetric];
-  return `<div class="page-intro"><div><div class="eyebrow">JE BESTE GEREGISTREERDE SET</div><h1>Jouw vooruitgang.</h1><p class="lead">Je beste sets vanaf Ritme 2.2, met behoud van alle eerdere registraties.</p></div><span class="tag">${icon('check')}${completed} ${completed === 1 ? 'training' : 'trainingen'} voltooid</span></div>
+  return `<div class="page-intro"><div><div class="eyebrow">TRAININGSLOGBOEK</div><h1>Jouw vooruitgang.</h1><p class="lead">Beste sets voor reguliere oefeningen. Afzonderlijke sets voor fysiotherapie.</p></div><span class="tag">${icon('check')}${completed} ${completed === 1 ? 'training' : 'trainingen'} voltooid</span></div>
     <div class="filter-bar"><div class="field"><label for="stats-exercise">Oefening</label><select id="stats-exercise" data-filter="statsExercise">${Object.entries(program.exercises).map(([k, e]) => `<option value="${k}" ${id === k ? 'selected' : ''}>${esc(displayName(e.name))}</option>`).join('')}</select></div><div class="field"><label for="stats-period">Periode grafiek</label><select id="stats-period" data-filter="period"><option value="30" ${view.period === '30' ? 'selected' : ''}>30 dagen</option><option value="90" ${view.period === '90' ? 'selected' : ''}>90 dagen</option><option value="365" ${view.period === '365' ? 'selected' : ''}>1 jaar</option><option value="all" ${view.period === 'all' ? 'selected' : ''}>Alles</option></select></div></div>
-    <p class="small muted">${esc(m.label)} · Resultaten blijven gescheiden per oefening en gewichtsdefinitie.</p>
+    <div class="notice physio-frequency">${icon('check')}<p><strong>Fysiotherapie deze week</strong><br>${physioWeekCount(state.sessions, currentWeek().monday)} van ${program.physio.scheduled_per_week} uitgevoerd</p></div>
+    <p class="small muted">${esc(CATEGORY_LABELS[category])} · ${esc(m.label)} · Resultaten blijven gescheiden per oefening en gewichtsdefinitie.</p>
     <div class="stat-grid"><div class="stat-tile"><div class="eyebrow">${m.kind === 'weight' ? 'Gewichtsrecord' : 'Persoonlijk record'}</div><div class="stat-value">${all.pr ? num(all.pr[key]) : '—'} <span>${all.pr ? unit : ''}</span></div><small>${all.pr ? dateFmt(all.pr.date, { year: 'numeric' }) + (all.pr.reps !== null ? ' · ' + num(all.pr.reps) + ' herh.' : m.kind === 'distance' ? ' · ' + num(all.pr.kg) + ' kg per hand' : '') : 'Je eerste record komt vanzelf.'}</small></div><div class="stat-tile"><div class="eyebrow">Gemiddeld gebruikt</div><div class="stat-value">${num(all.average)} <span>${all.average !== null ? unit : ''}</span></div><small>Alle geldige geregistreerde werksets · ${all.sets} ${all.sets === 1 ? 'set' : 'sets'}</small></div><div class="stat-tile"><div class="eyebrow">Laatste 5 uitvoeringen</div><div class="stat-value">${num(all.recentAverage)} <span>${all.recentAverage !== null ? unit : ''}</span></div><small>Gemiddelde van geregistreerde sets in de laatste ${Math.min(5, all.runs.length)} ${all.runs.length === 1 ? 'uitvoering' : 'uitvoeringen'}</small></div></div>
     ${m.kind === 'distance' && all.load ? `<div class="notice" style="margin-bottom:20px">${icon('trophy')}<p><strong>Gewichtsrecord: ${num(all.load.pr.kg)} kg per hand</strong> · ${num(all.load.pr.meters)} m · ${dateFmt(all.load.pr.date, { year: 'numeric' })}<br>Gemiddelde alle werksets: ${num(all.load.average)} kg per hand · laatste 5 uitvoeringen: ${num(all.load.recentAverage)} kg per hand.</p></div>` : ''}
-    <section class="panel"><div class="chart-head"><div><h2>${metricName}</h2><p>Per trainingssessie · ${esc(m.label)}</p></div><div class="metric-tabs" role="group" aria-label="Grafiekmeting">${[['average', 'Gemiddelde'], ['max', 'Record'], ...(m.kind === 'distance' ? [['load', 'Gewicht']] : []), ...(m.kind === 'weight' || m.kind === 'reps' ? [['reps', 'Herhalingen']] : []), ...(m.kind === 'weight' ? [['volume', 'Gelogd volume']] : [])].map(([v, l]) => `<button class="${view.chartMetric === v ? 'active' : ''}" data-action="chart-metric" data-metric="${v}" aria-pressed="${view.chartMetric === v}">${l}</button>`).join('')}</div></div>${stats.runs.length ? chartMarkup(stats.runs, m) : `<div class="empty"><div class="empty-icon">${icon('chart')}</div><h3>${all.runs.length ? 'Nog geen sets in deze periode' : 'Hier groeit je vooruitgang.'}</h3><p>${all.runs.length ? 'Kies een langere periode om je eerdere uitvoeringen te bekijken.' : 'Registreer je eerste werkset. Dan verschijnen hier je gewichten, herhalingen en persoonlijke records.'}</p><button class="btn outline" data-action="nav" data-page="home">Naar je trainingen ${icon('arrow')}</button></div>`}${view.chartMetric === 'volume' ? `<p class="small muted" style="font-size:10px">Dit is uitsluitend het volume van geregistreerde sets: kg × herhalingen. Vanaf 2.1 registreer je één beste set; het werkelijke totale trainingsvolume is onbekend. Voorgeschreven sets worden nooit vermenigvuldigd. Bij dumbbells per dumbbell; bij eenzijdige oefeningen per kant. Geen verdubbeling. Vergelijk alleen dezelfde oefening en gewichtsdefinitie.</p>` : ''}</section>
+    <section class="panel"><div class="chart-head"><div><h2>${metricName}</h2><p>Per trainingssessie · ${esc(m.label)}</p></div><div class="metric-tabs" role="group" aria-label="Grafiekmeting">${[['average', 'Gemiddelde'], ['max', 'Record'], ...(m.kind === 'distance' ? [['load', 'Gewicht']] : []), ...(m.kind === 'weight' || m.kind === 'reps' ? [['reps', 'Herhalingen']] : []), ...(m.kind === 'weight' && !['physio', 'stability'].includes(category) ? [['volume', 'Gelogd volume']] : [])].map(([v, l]) => `<button class="${view.chartMetric === v ? 'active' : ''}" data-action="chart-metric" data-metric="${v}" aria-pressed="${view.chartMetric === v}">${l}</button>`).join('')}</div></div>${stats.runs.length ? chartMarkup(stats.runs, m) : `<div class="empty"><div class="empty-icon">${icon('chart')}</div><h3>${all.runs.length ? 'Nog geen sets in deze periode' : 'Hier groeit je vooruitgang.'}</h3><p>${all.runs.length ? 'Kies een langere periode om je eerdere uitvoeringen te bekijken.' : 'Registreer je eerste werkset. Dan verschijnen hier je gewichten, herhalingen en persoonlijke records.'}</p><button class="btn outline" data-action="nav" data-page="home">Naar je trainingen ${icon('arrow')}</button></div>`}${view.chartMetric === 'volume' ? `<p class="small muted" style="font-size:10px">Dit is uitsluitend het volume van geregistreerde sets: kg × herhalingen. Vanaf 2.1 registreer je één beste set; het werkelijke totale trainingsvolume is onbekend. Voorgeschreven sets worden nooit vermenigvuldigd. Bij dumbbells per dumbbell; bij eenzijdige oefeningen per kant. Geen verdubbeling. Vergelijk alleen dezelfde oefening en gewichtsdefinitie.</p>` : ''}</section>
     <section class="panel space-top"><div class="chart-head"><div><h2>Een ritme dat je volhoudt</h2><p>Voltooide trainingen per kalenderweek · laatste 8 weken</p></div><span class="tag soft">${completed} in totaal</span></div><div class="bar-chart" aria-label="Voltooide trainingen per week">${weeks.map(w => `<div class="bar-col"><span class="bar-count">${w.count}</span><div class="bar" style="height:${w.count ? Math.max(10, w.count / Math.max(4, ...weeks.map(x => x.count)) * 100) : 3}px" title="Week van ${dateFmt(w.monday)}: ${w.count} ${w.count === 1 ? 'training' : 'trainingen'}"></div><small>${dateFmt(w.monday)}</small></div>`).join('')}</div></section>
     ${all.runs.length ? `<div class="section-head"><div><h2>Oefeninggeschiedenis</h2><p>Beste geregistreerde sets vanaf 2.1; eerdere individuele sets blijven zichtbaar.</p></div><button class="link-btn" data-action="exercise-info" data-exercise="${id}">Oefenuitleg ${icon('info')}</button></div><div class="panel table-wrap"><table class="data-table"><thead><tr><th>DATUM / TRAINING</th><th>GEREGISTREERDE SETS</th><th>GEMIDDELDE</th></tr></thead><tbody>${[...stats.runs].reverse().map(r => `<tr><td><button data-action="open-session" data-id="${esc(r.sessionId)}">${dateFmt(r.date, { year: 'numeric' })}</button><br><span class="muted">${esc(r.title)}</span></td><td>${r.recordingMode === 'best' ? '<small>Beste set</small><br>' : ''}${r.sets.map(st => esc(performanceText(st, r.measurement))).join('<br>')}${all.records.some(rec => rec.sessionId === r.sessionId) ? '<span class="new-record">Nieuw record</span>' : ''}</td><td>${num(r.average)} ${unit}</td></tr>`).join('')}</tbody></table></div>` : ''}
     <div class="notice space-top">${icon('info')}<p>Sinds 2.1 registreer je één beste set per oefening. Oudere individuele werksets blijven meetellen. Alle cijfers gebruiken uitsluitend werkelijk geregistreerde waarden, ook uit gedeeltelijk opgeslagen trainingen. Opwarmsets en overgeslagen sets tellen niet mee. Gewichtscijfers zeggen op zichzelf niets over spiergroei.</p></div>`;
@@ -301,7 +352,7 @@ function historyPage() {
   return `<div class="page-intro"><div><div class="eyebrow">JOUW PERSOONLIJKE LOGBOEK</div><h1>Elke training bewaard.</h1><p class="lead">Kijk terug, ga verder of voeg een eerdere training toe.</p></div><button class="btn primary" data-action="backdate">${icon('plus')}Training toevoegen</button></div><div class="filter-bar"><div class="field"><label for="history-period">Periode</label><select id="history-period" data-filter="historyPeriod"><option value="all" ${view.historyPeriod === 'all' ? 'selected' : ''}>Alle trainingen</option><option value="30" ${view.historyPeriod === '30' ? 'selected' : ''}>Laatste 30 dagen</option><option value="90" ${view.historyPeriod === '90' ? 'selected' : ''}>Laatste 90 dagen</option><option value="365" ${view.historyPeriod === '365' ? 'selected' : ''}>Laatste jaar</option></select></div></div>${sessions.length ? `<div class="history-list">${sessions.map(s => { const count = allSessionEntries(s).reduce((n, e) => n + e.sets.filter(st => validSet(st, e.measurement)).length, 0); return `<button class="history-item" data-action="open-session" data-id="${esc(s.id)}"><span class="date-block"><strong>${Number(s.date.slice(8))}</strong><small>${dateFmt(s.date, { day: undefined, month: 'short' })}</small></span><div class="grow"><h3>${esc(titleFor(s.day, s.variant))}</h3><p>${s.date.slice(0, 4)} · week ${s.variant} · ${count} werksets · week van ${dateFmt(s.weekMonday)}</p></div><span class="tag ${s.status === 'completed' ? 'soft' : 'orange'}">${statusLabel(sessionStatus(s))}</span>${icon('right')}</button>`; }).join('')}</div>` : `<div class="panel empty"><div class="empty-icon">${icon('history')}</div><h3>Je logboek begint bij je eerste set.</h3><p>Je trainingen blijven hier bewaard, ook als maandag een nieuwe trainingsweek begint.</p><button class="btn primary" data-action="backdate">${icon('plus')}Training toevoegen</button></div>`}`;
 }
 function settingsPage() {
-  return `<div class="page-intro"><div><div class="eyebrow">MAAK HET JOUW RITME</div><h1>Alles goed geregeld.</h1><p class="lead">Je schema, je gegevens en een veilige back-up.</p></div></div><div class="settings-grid"><section class="panel"><h2>Jouw trainingscyclus</h2><p>De rotatie gebruikt je bestaande week-1-anker; zonder eigen instelling blijft dat 30 november 2026. Op maandag 00:00 wisselt het weektype in Europe/Amsterdam. Registreren kan ook vóór het anker; de kalenderrotatie wordt teruggeteld.</p><p class="space-top">Upper A → Lower A → Upper B → Lower B, daarna dezelfde volgorde in weektype 2. Je kiest zelf je trainingsdagen.</p><div class="field"><label for="week-anchor">Week 1 begint op maandag</label><input type="date" id="week-anchor" value="${state.settings.anchorMonday || PROGRAM_START}"></div><button class="btn outline" data-action="save-anchor">Weekanker bewaren</button></section><section class="panel"><h2>Helemaal jouw weergave</h2><p>Een rustige trainingsruimte, ook 's avonds in de sportschool.</p><div class="field"><label for="theme">Kleurthema</label><select id="theme" data-setting="theme"><option value="light" ${state.settings.theme === 'light' ? 'selected' : ''}>Licht</option><option value="dark" ${state.settings.theme === 'dark' ? 'selected' : ''}>Donker</option><option value="system" ${state.settings.theme === 'system' ? 'selected' : ''}>Volg mijn apparaat</option></select></div><button class="btn outline" data-action="install">${icon('plus')}Installeer op je telefoon</button></section><section class="panel"><h2>Neem je gegevens mee</h2><p class="save-state" data-save-status></p><button class="btn primary wide space-top" data-action="export-analysis">${icon('download')}Voortgang voor ChatGPT downloaden</button><p class="small">JSON met resultaten, datums, afzonderlijke PR’s en volledige historie. Je kiest zelf of je dit bestand met ChatGPT deelt.</p><p>Alles wordt opgeslagen in deze browser op dit apparaat. Er is geen automatische synchronisatie. Exporteer regelmatig en vóór je browsergegevens wist.</p><div class="row wrap"><button class="btn primary" data-action="export">${icon('download')}Volledige back-up</button><button class="btn outline" data-action="csv">CSV van je sets</button></div><p class="small" style="margin-top:14px">Je back-up bevat je instellingen, bronprogramma en alle trainingen, inclusief onafgeronde sets en historische oefenuitleg.</p></section><section class="panel"><h2>Een back-up terugzetten</h2><p>Controleer eerst het bestand. Standaard voegen we alleen ontbrekende trainingen toe; bestaande trainingen blijven behouden.</p><button class="btn outline" data-action="choose-import">${icon('upload')}Back-up selecteren</button><input id="import-file" type="file" accept="application/json,.json" hidden><p class="small" style="margin-top:17px">Verplaatsen naar een andere telefoon? Exporteer hier en importeer daar hetzelfde bestand.</p></section><section class="panel full app-updates" aria-labelledby="updates-title"><h2 id="updates-title">App-updates</h2><p class="app-build">Appversie ${esc(BUILD.version)} · ${BUILD.contentHash ? 'build ' + esc(BUILD.contentHash.slice(0, 12)) : 'lokale ontwikkeling'}</p><p>Controleer de gepubliceerde versie. Je trainingsgegevens blijven op dit apparaat bewaard.</p><div class="row wrap space-top"><button class="btn outline" data-action="check-updates">${icon('reset')}Controleer op updates</button><button class="btn primary" data-action="apply-update" data-install-update hidden>${icon('download')}Update installeren</button></div><p data-update-status role="status" aria-live="polite"></p></section><section class="panel full"><h2>Met aandacht trainen</h2><p>${esc(program.metadata.safety)}</p><button class="link-btn" data-action="safety">Lees alle trainingsafspraken ${icon('arrow')}</button></section><section class="panel full source-notes"><details><summary>Over je programmabron · versie ${esc(program.metadata.version)}</summary><p>De meegeleverde JSON is leidend voor alle oefeningen, volgorde, sets, herhalingen, rust en uitleg. De vijf oefenwisselingen en beide keuzeoefeningen houden eigen oefening-ID’s. Alle bestaande instructies zijn behouden, aangevuld met deadlift en barbell row.</p><p><strong>Bronverschil warming-up:</strong> de JSON beschrijft 3–6 minuten lichte beweging voor Upper en 3–5 minuten voor Lower. Het Markdown-bestand noemt 2–3 en 3–4 minuten, binnen 5–7 minuten totaal. Ritme volgt de JSON.</p><p>${esc(program.metadata.workset_definition)} ${esc(program.metadata.rest_definition)}</p><p>${esc(program.progression.main)}</p><p>Gewichten per dumbbell blijven per dumbbell; halters zijn totaal inclusief stang; machines gebruiken de afgelezen belasting. Wrist curls gebruiken consequent één dumbbell. Bij ondersteunde beenoefeningen telt de totale optionele externe last. Wissel je apparatuur of gewichtsdefinitie, zet dat in de notitie en vergelijk de cijfers niet direct.</p><p>Verander je de programmabron later, dan behouden bestaande trainingen hun oorspronkelijke instructies, voorschrift en eenheden.</p><p>Bronverwijzingen uit je programma (niet zelfstandig opnieuw beoordeeld):</p><ul>${program.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details></section></div>`;
+  return `<div class="page-intro"><div><div class="eyebrow">MAAK HET JOUW RITME</div><h1>Alles goed geregeld.</h1><p class="lead">Je schema, je gegevens en een veilige back-up.</p></div></div><div class="settings-grid"><section class="panel"><h2>Fysiotherapie</h2><p>Bewaar de dosering die je behandelaar heeft opgegeven.</p><button class="btn outline" data-action="edit-physio">Voorschrift instellen</button></section><section class="panel"><h2>Jouw trainingscyclus</h2><p>De rotatie gebruikt je bestaande week-1-anker; zonder eigen instelling blijft dat 30 november 2026. Op maandag 00:00 wisselt het weektype in Europe/Amsterdam. Registreren kan ook vóór het anker; de kalenderrotatie wordt teruggeteld.</p><p class="space-top">Lower A1 → Upper A1 → Lower B1 → Upper B1. Weektype 2 volgt dezelfde volgorde. Je kiest zelf je trainingsdagen.</p><div class="field"><label for="week-anchor">Week 1 begint op maandag</label><input type="date" id="week-anchor" value="${state.settings.anchorMonday || PROGRAM_START}"></div><button class="btn outline" data-action="save-anchor">Weekanker bewaren</button></section><section class="panel"><h2>Helemaal jouw weergave</h2><p>Een rustige trainingsruimte, ook 's avonds in de sportschool.</p><div class="field"><label for="theme">Kleurthema</label><select id="theme" data-setting="theme"><option value="light" ${state.settings.theme === 'light' ? 'selected' : ''}>Licht</option><option value="dark" ${state.settings.theme === 'dark' ? 'selected' : ''}>Donker</option><option value="system" ${state.settings.theme === 'system' ? 'selected' : ''}>Volg mijn apparaat</option></select></div><button class="btn outline" data-action="install">${icon('plus')}Installeer op je telefoon</button></section><section class="panel"><h2>Neem je gegevens mee</h2><p class="save-state" data-save-status></p><button class="btn primary wide space-top" data-action="export-analysis">${icon('download')}Voortgang voor ChatGPT downloaden</button><p class="small">JSON met resultaten, datums, afzonderlijke PR’s en volledige historie. Je kiest zelf of je dit bestand met ChatGPT deelt.</p><p>Alles wordt opgeslagen in deze browser op dit apparaat. Er is geen automatische synchronisatie. Exporteer regelmatig en vóór je browsergegevens wist.</p><div class="row wrap"><button class="btn primary" data-action="export">${icon('download')}Volledige back-up</button><button class="btn outline" data-action="csv">CSV van je sets</button></div><p class="small" style="margin-top:14px">Je back-up bevat je instellingen, bronprogramma en alle trainingen, inclusief onafgeronde sets en historische oefenuitleg.</p></section><section class="panel"><h2>Een back-up terugzetten</h2><p>Controleer eerst het bestand. Standaard voegen we alleen ontbrekende trainingen toe; bestaande trainingen blijven behouden.</p><button class="btn outline" data-action="choose-import">${icon('upload')}Back-up selecteren</button><input id="import-file" type="file" accept="application/json,.json" hidden><p class="small" style="margin-top:17px">Verplaatsen naar een andere telefoon? Exporteer hier en importeer daar hetzelfde bestand.</p></section><section class="panel full app-updates" aria-labelledby="updates-title"><h2 id="updates-title">App-updates</h2><p class="app-build">Appversie ${esc(BUILD.version)} · ${BUILD.contentHash ? 'build ' + esc(BUILD.contentHash.slice(0, 12)) : 'lokale ontwikkeling'}</p><p>Controleer de gepubliceerde versie. Je trainingsgegevens blijven op dit apparaat bewaard.</p><div class="row wrap space-top"><button class="btn outline" data-action="check-updates">${icon('reset')}Controleer op updates</button><button class="btn primary" data-action="apply-update" data-install-update hidden>${icon('download')}Update installeren</button></div><p data-update-status role="status" aria-live="polite"></p></section><section class="panel full"><h2>Met aandacht trainen</h2><p>${esc(program.metadata.safety)}</p><button class="link-btn" data-action="safety">Lees alle trainingsafspraken ${icon('arrow')}</button></section><section class="panel full source-notes"><details><summary>Over je programmabron · versie ${esc(program.metadata.version)}</summary><p>De meegeleverde JSON is leidend voor alle oefeningen, volgorde, sets, herhalingen, rust en uitleg. Keuzeoefeningen houden elk hun eigen oefening-ID. Fysiotherapie gebruikt één gedeelde oefening-ID in alle trainingen. Oudere instructies blijven beschikbaar in de oefenbibliotheek.</p><p>${esc(program.metadata.workset_definition)} ${esc(program.metadata.rest_definition)}</p><p>${esc(program.progression.main)}</p><p>Gewichten per dumbbell blijven per dumbbell; halters zijn totaal inclusief stang; machines gebruiken de afgelezen belasting. Wrist curls gebruiken consequent één dumbbell. Bij ondersteunde beenoefeningen telt de totale optionele externe last. Wissel je apparatuur of gewichtsdefinitie, zet dat in de notitie en vergelijk de cijfers niet direct.</p><p>Verander je de programmabron later, dan behouden bestaande trainingen hun oorspronkelijke instructies, voorschrift en eenheden.</p><p>Bronverwijzingen uit je programma (niet zelfstandig opnieuw beoordeeld):</p><ul>${program.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></li>`).join('')}</ul></details></section></div>`;
 }
 
 function showModal(html, { locked = false, onClose = null } = {}) {
@@ -328,14 +379,14 @@ function showExercise(id, ei) {
   const previous = exerciseStats(recordedSessions(), id, { basis: m.basis, excludeSession: s?.id }).latest;
   const g = exerciseGuide(id, e);
   const list = (items, ordered = false) => `<${ordered ? 'ol' : 'ul'}>${items.map(text => `<li>${esc(text)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`;
-  const cues = e.cues + (/adem/i.test(e.cues) ? '' : ' Adem rustig door; adem uit bij het kracht zetten en in bij de terugweg. Blijf bij een stilgehouden houding doorademen.');
+  const cues = e.cues + (id === PHYSIO_ID || /adem/i.test(e.cues) ? '' : ' Adem rustig door; adem uit bij het kracht zetten en in bij de terugweg. Blijf bij een stilgehouden houding doorademen.');
   const dosageGroups = new Map();
   for (const p of prescribed) {
     const key = JSON.stringify([p.sets, p.reps, p.rest, p.effort]);
     if (!dosageGroups.has(key)) dosageGroups.set(key, { ...p, contexts: [] });
     if (p.context) dosageGroups.get(key).contexts.push(p.context);
   }
-  const dosage = prescribed.length ? `<div class="guide-dosage">${[...dosageGroups.values()].map(p => `<div>${p.contexts.length ? `<p class="guide-dosage-context">${esc(p.contexts.join(' · '))}</p>` : ''}<p><strong>${p.sets} werksets × ${esc(p.reps)}</strong> · ${esc(p.rest)} rust</p><p class="guide-effort">${esc(p.effort || reserveText(id))}</p></div>`).join('')}</div>` : '';
+  const dosage = prescribed.length ? `<div class="guide-dosage">${[...dosageGroups.values()].map(p => `<div>${p.contexts.length ? `<p class="guide-dosage-context">${esc(p.contexts.join(' · '))}</p>` : ''}<p><strong>${id === PHYSIO_ID ? 'Sets volgens voorschrift · ' + esc(p.reps) : p.sets + ' werksets × ' + esc(p.reps)}</strong> · ${id === PHYSIO_ID ? 'Rust volgens voorschrift' : esc(p.rest) + ' rust'}</p><p class="guide-effort">${esc(p.effort || reserveText(id))}</p></div>`).join('')}</div>` : '';
 
   showModal(dialogContent(esc(g.name), `<article class="exercise-guide">
     <div class="guide-intro">${muscleBadge(id, e)}<p class="guide-secondary">${esc(e.muscles)}</p><p>${esc(g.about)}</p></div>
@@ -348,7 +399,7 @@ function showExercise(id, ei) {
     <details class="instruction guide-disclosure guide-adapt"><summary><span class="guide-number">05</span>Aanpassingen bij klachten</summary><p>${esc(e.adjust)}</p></details>
     <details class="guide-disclosure guide-technical"><summary>Technische toelichting${snapshot ? ' · bewaarde uitvoering' : ''}</summary><p>${esc(e.movement)}</p></details>
     ${snapshot?.note ? `<section class="instruction"><h3>Jouw notitie</h3><p>${esc(snapshot.note)}</p></section>` : ''}
-    ${snapshot && snapshot.recordingMode !== 'best' ? `<details class="legacy-sets"><summary>Eerdere individuele sets · ${snapshot.sets.length}</summary>${snapshot.sets.map(st => `<p>${esc(performanceText(st, m))} · ${st.completed ? 'geregistreerd' : 'open'}${st.note ? ' · ' + esc(st.note) : ''}</p>`).join('')}</details>` : ''}
+    ${snapshot && id !== PHYSIO_ID && snapshot.recordingMode !== 'best' ? `<details class="legacy-sets"><summary>Eerdere individuele sets · ${snapshot.sets.length}</summary>${snapshot.sets.map(st => `<p>${esc(performanceText(st, m))} · ${st.completed ? 'geregistreerd' : 'open'}${st.note ? ' · ' + esc(st.note) : ''}</p>`).join('')}</details>` : ''}
     <section class="guide-performance"><h3>Jouw prestaties</h3>${statsStrip(stats, m)}<p class="small muted">${esc(m.label)}</p>${detailProgress(stats, m, id)}
     ${previous ? `<div class="notice"><div><strong>Vorige uitvoering · ${dateFmt(previous.date, { year: 'numeric' })}</strong><p>${previous.sets.map(st => esc(performanceText(st, m))).join(' / ')}</p></div></div>` : ''}</section>
     ${snapshot && workoutContext().editable && m.kind !== 'duration' ? `<label class="step-size">Gewichtsstap <select data-weight-step="${ei}" aria-label="Gewichtsstap ${esc(g.name)}">${[.5,1,2.5,5].map(n => `<option value="${n}" ${weightStep(id) === n ? 'selected' : ''}>${num(n)} kg</option>`).join('')}</select></label>` : ''}
@@ -393,7 +444,7 @@ function refreshWorkoutProgress() {
   document.querySelectorAll('input[data-set-field]').forEach(el => {
     const ei = Number(el.dataset.ei), si = Number(el.dataset.si), field = el.dataset.setField;
     if (document.activeElement === el || !['kg', 'reps', 'seconds', 'meters'].includes(field)) return;
-    const e = entries[ei], st = e?.sets[si]; if (!st || st[field] !== null) return;
+    const e = entries[ei], st = e?.sets[si]; if (!st || e.exerciseId === PHYSIO_ID || st[field] !== null) return;
     el.value = inputNum(suggestedSet(e, si, recordedSessions(), ctx.s || ctx.draft)[field]);
   });
 }
@@ -404,8 +455,8 @@ function download(name, content, type) {
 }
 function exportBackup() { download(`ritme-backup-${localDate()}.json`, JSON.stringify(makeBackup(state, program), null, 2), 'application/json'); toast('Je volledige back-up is gedownload. Bewaar hem op een veilige plek.'); }
 function exportCsv() {
-  const rows = [['training_id', 'datum', 'kalenderweek_maandag', 'weekvariant', 'training', 'trainingstatus', 'oefening_id', 'oefening', 'gewichtdefinitie', 'set', 'type', 'kg', 'herhalingen', 'seconden', 'meters', 'herhalingen_over', 'voltooid', 'overgeslagen', 'notitie', 'registratiemodus', 'oefening_voltooid']];
-  state.sessions.forEach(s => allSessionEntries(s).forEach(e => e.sets.forEach((st, i) => rows.push([s.id, s.date, s.weekMonday, s.variant, s.title, s.status, e.exerciseId, e.instruction.name, e.measurement.basis, i + 1, st.kind, st.kg, st.reps, st.seconds, st.meters, st.reserve, st.completed, st.skipped, st.note, e.recordingMode || 'sets', exerciseDone(e)]))));
+  const rows = [['training_id', 'datum', 'kalenderweek_maandag', 'weekvariant', 'training', 'trainingstatus', 'oefening_id', 'oefening', 'gewichtdefinitie', 'set', 'type', 'kg', 'herhalingen', 'seconden', 'meters', 'herhalingen_over', 'voltooid', 'overgeslagen', 'notitie', 'registratiemodus', 'oefening_voltooid', 'categorie', 'arm', 'neerwaartse_fase_seconden', 'reden_overgeslagen']];
+  state.sessions.forEach(s => allSessionEntries(s).forEach(e => e.sets.forEach((st, i) => rows.push([s.id, s.date, s.weekMonday, s.variant, s.title, s.status, e.exerciseId, e.instruction.name, e.measurement.basis, i + 1, st.kind, st.kg, st.reps, st.seconds, st.meters, st.reserve, st.completed, st.skipped, st.note, e.recordingMode || 'sets', exerciseDone(e), exerciseCategory(e.exerciseId), st.arm, st.eccentricSeconds, e.skippedReason]))));
   const cell = v => { let text = String(v ?? ''); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; };
   download(`ritme-sets-${localDate()}.csv`, '\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n'), 'text/csv;charset=utf-8');
 }
@@ -427,16 +478,56 @@ document.addEventListener('click', async event => {
   try {
     let s = session();
     const ei = Number(el.dataset.ei), si = Number(el.dataset.si);
-    if (['complete-exercise', 'complete-set', 'add-set', 'skip-exercise', 'add-finisher', 'finish', 'pause', 'start', 'step', 'quick-weight'].includes(action) && !s) { s = ensureSession(); if (!s) return; }
+    if (['complete-exercise', 'complete-set', 'add-set', 'add-physio-set', 'skip-exercise', 'add-finisher', 'finish', 'pause', 'start', 'step', 'quick-weight'].includes(action) && !s) { s = ensureSession(); if (!s) return; }
     const entry = s?.exercises[ei] || (['home', 'workout'].includes(view.page) ? workoutContext().entries[ei] : null);
     if (entry && !entry.sets.length && action === 'step') entry.sets.push(newSet());
     const st = entry?.sets[si];
+    if (action === 'workout-prep') {
+      const ctx = workoutContext();
+      showModal(dialogContent('Warming-up & herstel', `<p>${esc(ctx.draft.warmup)}</p><p class="space-top">${esc(ctx.draft.safety)}</p><div class="modal-actions">${ctx.entries.some(e => e.optional) ? '<button class="btn outline" data-action="jump-exercise" data-exercise="push_up">Naar optionele push-ups</button>' : ''}<button class="btn outline" data-action="jump-exercise" data-exercise="${PHYSIO_ID}">Naar fysiotherapie</button></div>`));
+      return;
+    }
+    if (action === 'jump-exercise') {
+      modal.close();
+      const card = document.querySelector(`[data-exercise-id="${el.dataset.exercise}"]`);
+      card?.scrollIntoView({ block: 'start' });
+      card?.querySelector('.exercise-name')?.focus({ preventScroll: true });
+      return;
+    }
+    if (action === 'edit-physio') { showPhysioSettings(ei); return; }
+    if (action === 'save-physio-settings') {
+      const values = Object.fromEntries(Object.keys(PHYSIO_FIELDS).map(key => [key, $('#physio-' + key).value]));
+      const dosage = physioPrescription(values);
+      state.settings.physio = dosage;
+      if (el.dataset.ei && s && entry?.physioPrescription && s.status !== 'completed') entry.physioPrescription = structuredClone(dosage);
+      if (await persist()) { modal.close(); keepOpenRender(); toast('Voorschrift bewaard.'); }
+      return;
+    }
+    if (action === 'add-physio-set' && entry?.exerciseId === PHYSIO_ID && workoutContext().editable) {
+      if (entry.sets.length >= 100 || entry.skippedReason) return;
+      entry.physioPrescription ??= structuredClone(state.settings.physio ?? {});
+      entry.sets.push({ ...newSet(), arm: 'left', eccentricSeconds: null });
+      s.updatedAt = new Date().toISOString();
+      await persist(); keepOpenRender(); return;
+    }
+    if (action === 'complete-physio-set' && entry?.exerciseId === PHYSIO_ID && st && workoutContext().editable) {
+      const invalid = document.querySelector(`input[data-ei="${ei}"][data-si="${si}"]:invalid`);
+      if (invalid) { invalid.reportValidity(); return; }
+      if (!st.completed) {
+        const error = setError(st, entry.measurement);
+        if (error) { toast(error); return; }
+      }
+      st.completed = !st.completed;
+      s.updatedAt = new Date().toISOString();
+      await persist(); keepOpenRender(); return;
+    }
     if (action === 'confirm-choice') { const {ei,id} = view.pendingChoice; switchChoice(s,ei,id,program); view.bestIndices = {}; await persist(); modal.close(); render(); return; }
     if (action === 'nav') { event.preventDefault(); go(el.dataset.page); return; }
     if (action === 'week') { view.weekOffset += Number(el.dataset.offset); render(); return; }
     if (action === 'this-week') { view.weekOffset = 0; render(); return; }
     if (action === 'open-workout') {
-      const w = trainingWeek(el.dataset.date), found = statusFor(el.dataset.day, w);
+      const w = trainingWeek(el.dataset.date), selected = statusFor(el.dataset.day, w);
+      const found = w.monday === currentWeek().monday ? reusableSession(selected, program) : selected;
       view = { ...view, page: 'workout', day: el.dataset.day, variant: Number(el.dataset.variant), date: el.dataset.date, sessionId: found?.id, browsing: true, fromHistory: false, draftKey: null };
       render(); scrollPageTo(); return;
     }
@@ -500,16 +591,16 @@ document.addEventListener('click', async event => {
     if (action === 'skip-set' && st) { modal.close(); st.skipped = !st.skipped; st.completed = false; s.updatedAt = new Date().toISOString(); await persist(); keepOpenRender(); return; }
     if (action === 'remove-set' && st) { view.pendingSet = { ei, si }; confirmDialog('Deze set verwijderen?', 'De invoer van deze set verdwijnt uit je logboek en statistieken.', 'Set verwijderen', 'confirm-remove-set', true); return; }
     if (action === 'confirm-remove-set') { const { ei, si } = view.pendingSet; s.exercises[ei].sets.splice(si, 1); s.updatedAt = new Date().toISOString(); modal.close(); await persist(); keepOpenRender(); return; }
-    if (action === 'skip-exercise' && entry) {
+    if (action === 'skip-exercise' && entry && workoutContext().editable) {
       if (entry.skippedReason) { entry.skippedReason = null; entry.sets.forEach(st => { st.skipped = false; }); s.updatedAt = new Date().toISOString(); await persist(); keepOpenRender(); }
-      else { view.pendingExercise = ei; showModal(dialogContent('Een oefening overslaan', `<p class="lead">Afgeronde werksets blijven bewaard. Alleen de resterende sets worden overgeslagen.</p><div class="field space-top"><label for="skip-reason">Reden</label><select id="skip-reason"><option>Overgeslagen wegens klachten</option><option>Overgeslagen wegens tijd</option><option>Overgeslagen: toestel bezet</option><option>Overgeslagen</option></select></div><div class="modal-actions"><button class="btn outline" data-action="close-modal">Annuleren</button><button class="btn primary" data-action="confirm-skip-exercise">Resterende sets overslaan</button></div>`)); }
+      else { view.pendingExercise = ei; showModal(dialogContent('Een oefening overslaan', `<p class="lead">Afgeronde werksets blijven bewaard. Alleen de resterende sets worden overgeslagen.</p><div class="field space-top"><label for="skip-reason">Reden</label><select id="skip-reason"><option>Overgeslagen wegens klachten</option>${entry.exerciseId === PHYSIO_ID ? '<option>Overgeslagen wegens herstel of fysiotherapieadvies</option>' : '<option>Overgeslagen wegens tijd</option><option>Overgeslagen: toestel bezet</option><option>Overgeslagen</option>'}</select></div><div class="modal-actions"><button class="btn outline" data-action="close-modal">Annuleren</button><button class="btn primary" data-action="confirm-skip-exercise">Resterende sets overslaan</button></div>`)); }
       return;
     }
     if (action === 'confirm-skip-exercise') { const e = s.exercises[view.pendingExercise]; e.skippedReason = $('#skip-reason').value; e.sets.forEach(st => { if (!st.completed) st.skipped = true; }); s.updatedAt = new Date().toISOString(); modal.close(); await persist(); keepOpenRender(); return; }
     if (action === 'pause') { if (!s) return; s.status = s.status === 'paused' ? 'active' : 'paused'; s.updatedAt = new Date().toISOString(); await persist(); keepOpenRender(); toast(s.status === 'paused' ? 'Gepauzeerd. Je kunt op elk moment verder.' : 'Je training is hervat.'); return; }
     if (action === 'finish') {
       const invalid = document.querySelector('input:invalid'); if (invalid) { invalid.reportValidity(); return; }
-      const unfilled = s.exercises.filter(e => !exerciseDone(e)).length;
+      const unfilled = pendingExercises(s.exercises).length;
       if (!unfilled) { await finishTraining(s); return; }
       confirmDialog('Training afronden?', unfilled ? `Er staan nog ${unfilled} oefeningen open. Je mag de training nu afronden. Alleen werkelijk geregistreerde prestaties tellen mee; open oefeningen blijven later aanpasbaar.` : 'Bewaar deze training als voltooid. Je resultaten staan klaar in je logboek en statistieken.', 'Training afronden', 'confirm-finish'); return;
     }
@@ -521,7 +612,8 @@ document.addEventListener('click', async event => {
     if (action === 'confirm-delete-session') { state.sessions = state.sessions.filter(x => x.id !== s.id); await persist(); modal.close(); go('history'); toast('Training verwijderd.'); return; }
     if (action === 'add-finisher') { const extra = exerciseEntry(program, { exercise_id: 'dead_hang', name: program.exercises.dead_hang.name, sets: 2, reps: '15–30 seconden', rest: 'Naar behoefte', is_variation: false, base_id: null }, true); extra.sets = [extra.sets[0]]; extra.recordingMode = 'best'; extra.exerciseCompleted = false; s.exercises.push(extra); s.updatedAt = new Date().toISOString(); await persist(); keepOpenRender(); const card = document.querySelector('[data-exercise-card]:last-child'); if (card) { card.open = true; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
     if (action === 'rest') {
-      const rest = entry.prescription.rest.match(/\d+/g)?.map(Number);
+      const prescribedRest = entry.physioPrescription?.restSeconds ?? state.settings.physio?.restSeconds;
+      const rest = entry.exerciseId === PHYSIO_ID ? (prescribedRest ? [prescribedRest] : null) : entry.prescription.rest.match(/\d+/g)?.map(Number);
       if (!rest) { toast('Neem voldoende rust; er staat geen vaste rustduur bij deze oefening.'); return; }
       const duration = rest.at(-1); timer = { end: Date.now() + duration * 1000, paused: false, remaining: duration }; clearInterval(timerTick); timerTick = setInterval(renderTimer, 1000); renderTimer(); return;
     }
@@ -571,18 +663,31 @@ document.addEventListener('input', event => {
     const entry = s.exercises[ei]; if (!entry || el.dataset.setField === 'kind') return;
     if (!entry.sets.length) entry.sets.push(newSet());
     const st = entry.sets[si]; if (!st) return;
-    entry.exerciseCompleted ??= exerciseDone(entry);
-    view.bestIndices ??= {}; view.bestIndices[s.id + ':' + ei] = si;
+    if (entry.exerciseId !== PHYSIO_ID) {
+      entry.exerciseCompleted ??= exerciseDone(entry);
+      view.bestIndices ??= {}; view.bestIndices[s.id + ':' + ei] = si;
+    }
     const field = el.dataset.setField;
     if (field === 'note') st.note = el.value.slice(0, 10000);
     else {
       const value = parseNumber(el.value);
-      const invalid = Number.isNaN(value) || (value !== null && (value > 1000000 || (['reps', 'reserve'].includes(field) && !Number.isInteger(value)) || (field === 'reserve' && value > 30)));
+      const invalidPhysio = entry.exerciseId === PHYSIO_ID && value !== null &&
+        (field === 'reps' && (value < 1 || value > PHYSIO_MAX_REPS) ||
+         field === 'eccentricSeconds' && (value < PHYSIO_FIELDS.eccentricSeconds.min || value > PHYSIO_FIELDS.eccentricSeconds.max));
+      const invalid = invalidPhysio || Number.isNaN(value) || (value !== null && (value > 1000000 || (['reps', 'reserve'].includes(field) && !Number.isInteger(value)) || (field === 'reserve' && value > 30)));
       el.setCustomValidity(invalid ? 'Vul een geldig positief getal in; komma of punt mag. Herhalingen zijn gehele getallen.' : '');
       st[field] = invalid ? null : value;
       if (st.completed && setError(st, s.exercises[ei].measurement)) st.completed = false;
     }
-    recordBest(s.exercises[ei], si);
+    if (entry.exerciseId === PHYSIO_ID) {
+      if (el.dataset.setField !== 'note') {
+        st.completed = false;
+        const button = el.closest('.physio-set').querySelector('[data-action="complete-physio-set"]');
+        button.textContent = 'Set registreren';
+        button.setAttribute('aria-pressed', 'false');
+        $('[data-physio-status]').textContent = ({ pending: 'Nog niet uitgevoerd', partial: 'Deels uitgevoerd', performed: 'Uitgevoerd', skipped: 'Overgeslagen' })[physioStatus(entry)];
+      }
+    } else recordBest(entry, si);
   } else if (el.hasAttribute('data-exercise-note')) s.exercises[ei].note = el.value.slice(0, 10000);
   else if (el.hasAttribute('data-session-note')) s.note = el.value.slice(0, 10000);
   else return;
